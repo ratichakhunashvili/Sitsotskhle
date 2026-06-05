@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="სიცოცხლე - ტყის აღდგენა და საზოგადოების გაძლიერება საქართველოში"
+    />
+    <title>სიცოცხლე - დარგე ხე, აღადგენი ტყე</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+      /* Georgian-specific typography adjustments */
+      body {
+        letter-spacing: 0.3px;
+      }
+
+      .hero-title,
+      .section-title,
+      .cta-title {
+        letter-spacing: -0.5px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Language Switcher -->
+    <div class="lang-switcher">
+      <a href="sicotskle_en.html" class="lang-btn">EN</a>
+      <button class="lang-btn active">ქართ</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="nav">
+      <a href="index.html" class="nav-logo">
+        <svg class="nav-logo-leaf" viewBox="0 0 28 28" fill="none">
+          <path
+            d="M14 4C14 4 5 10 5 18C5 22.4 9.1 26 14 26C18.9 26 23 22.4 23 18C23 10 14 4 14 4Z"
+            fill="#C9A84C"
+          />
+          <path
+            d="M14 26V14M14 14C14 14 10 11 8 9"
+            stroke="#F5F0E6"
+            stroke-width="0.8"
+            stroke-linecap="round"
+          />
+        </svg>
+        <span>სიცოცხლე</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">ჩვენს შესახებ</a>
+        <a href="#expeditions">პროგრამა</a>
+        <a href="#contact">კონტაქტი</a>
+      </div>
+      <a href="#join" class="nav-btn">შემოგვიერთდი</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="particles" id="particles"></div>
+      <div class="mist"></div>
+      <div class="mist mist-2"></div>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow">ეკოსისტემის აღდგენა</div>
+        <h1 class="hero-title">დარგე <em>ხე</em>, აღადგენი <em>მთებს</em></h1>
+        <p class="hero-subtitle">
+          სიცოცხლე ფოკუსირებულია ორ მიზეზზე: საქართველოს ტყის აღდგენა და
+          ადგილობრივი საზოგადოებების გაძლიერება. ყოველი ნაწილი მნიშვნელოვანია.
+        </p>
+        <div class="hero-actions">
+          <a href="#join" class="btn-primary">გახდი ის ცვლილება</a>
+          <a href="#story" class="btn-ghost">ნახე ისტორია</a>
+        </div>
+      </div>
+
+      <div class="scroll-indicator">
+        <span>დაგვიბრუნდი ქვემოთ</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- Stats Band -->
+    <div class="stats-band">
+      <div class="stat-item">
+        <span class="stat-num" data-target="12500">12,500</span>
+        <span class="stat-label">დარგული ხე</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="3240">3,240</span>
+        <span class="stat-label">აქტიური წევრი</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="425">425</span>
+        <span class="stat-label">დამხმარე ოჯახი</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="18">18</span>
+        <span class="stat-label">რეგიონი</span>
+      </div>
+    </div>
+
+    <!-- Impact Dashboard -->
+    <section class="impact-dashboard">
+      <div class="impact-header">
+        <div class="section-eyebrow">ჩვენი გავლენა</div>
+        <h2 class="section-title">თითოეული ნაბიჯი <em>ითვლება</em></h2>
+      </div>
+      <div class="impact-grid">
+        <div class="impact-card reveal reveal-delay-1">
+          <span class="impact-emoji">🌱</span>
+          <span class="impact-value">12.5K</span>
+          <span class="impact-label">აღდგენილი ხეები</span>
+        </div>
+        <div class="impact-card reveal reveal-delay-2">
+          <span class="impact-emoji">👨‍👩‍👧‍👦</span>
+          <span class="impact-value">425</span>
+          <span class="impact-label">დამხმარე ოჯახი</span>
+        </div>
+        <div class="impact-card reveal reveal-delay-3">
+          <span class="impact-emoji">🌍</span>
+          <span class="impact-value">850</span>
+          <span class="impact-label">ჰექტარი დაცული</span>
+        </div>
+        <div
+          class="impact-card reveal reveal-delay-1"
+          style="transition-delay: 0.6s"
+        >
+          <span class="impact-emoji">💨</span>
+          <span class="impact-value">15%</span>
+          <span class="impact-label">ჰაერის გაუმჯობესება</span>
+        </div>
+        <div
+          class="impact-card reveal reveal-delay-2"
+          style="transition-delay: 0.75s"
+        >
+          <span class="impact-emoji">🔮</span>
+          <span class="impact-value">∞</span>
+          <span class="impact-label">მომავალი თაობებთან</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story Blocks Section -->
+    <section class="story-section" id="story">
+      <h2
+        style="
+          text-align: center;
+          margin-bottom: 4rem;
+          font-size: clamp(2.2rem, 4vw, 3.2rem);
+          font-weight: 300;
+          color: var(--forest);
+          font-family: &quot;Cormorant Garamond&quot;, serif;
+        "
+      >
+        რატომ ხდება ეს ახლა ყველაფერი
+      </h2>
+
+      <div class="story-block reveal">
+        <div class="story-visual">🌲</div>
+        <div class="story-content">
+          <div class="story-emoji">🚨</div>
+          <h3 class="story-title">ტყის კრიზისი</h3>
+          <p class="story-text">
+            საქართველოს ტყეების დიდი ნაწილი დაკარგულია. ეკოლოგიური ბალანსი
+            საფრთხეში არის.
+            <span class="story-highlight"
+              >ჩვენი ხელი შეიძლება მთავარი გაკეთდეს.</span
+            >
+          </p>
+        </div>
+      </div>
+
+      <div class="story-block reveal">
+        <div class="story-visual">🤝</div>
+        <div class="story-content">
+          <div class="story-emoji">💚</div>
+          <h3 class="story-title">საზოგადოებამ გაძლიერება</h3>
+          <p class="story-text">
+            სიცოცხლე აერთებს ადამიანებს, რომლებიც აღადგენენ ტყეს თავიანთი
+            სოფელში. ჩვენ ვაძლიერებთ ადგილობრივ ოჯახებს და მომავალი თაობებს.
+          </p>
+        </div>
+      </div>
+
+      <div class="story-block reveal">
+        <div class="story-visual">🌍</div>
+        <div class="story-content">
+          <div class="story-emoji">🔆</div>
+          <h3 class="story-title">მომავალი აღადგენილი</h3>
+          <p class="story-text">
+            ყოველი დარგული ხე არის რეპრეზენტაცია. წარმოიდგენი ერთი თაობა
+            დაბრუნდება თქვენი მოღვაწეობების ღირებულება.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Voting Section -->
+    <section class="voting-section">
+      <div class="voting-header">
+        <div class="section-eyebrow">კომუნიტის არჩევანი</div>
+        <h2 class="section-title">აირჩიე, რომელი მისია იწყება იმ წელს</h2>
+      </div>
+      <div class="voting-grid">
+        <div class="charity-card reveal">
+          <div class="charity-image">🏔️</div>
+          <div class="charity-content">
+            <h3 class="charity-name">მთის აღდგენა</h3>
+            <p class="charity-mission">კავკასიის ტყის აღტკეპნა</p>
+            <div class="vote-progress">
+              <div class="vote-bar" style="--width: 65%"></div>
+            </div>
+            <div class="vote-count">2,145 ხმა</div>
+            <div class="vote-countdown">18 დღე</div>
+            <button class="vote-button" onclick="castVote(this)">
+              ხმის მიცემა
+            </button>
+          </div>
+        </div>
+
+        <div class="charity-card reveal">
+          <div class="charity-image">🏘️</div>
+          <div class="charity-content">
+            <h3 class="charity-name">საზოგადოების წყვილი</h3>
+            <p class="charity-mission">სოციალური განვითარება</p>
+            <div class="vote-progress">
+              <div class="vote-bar" style="--width: 52%"></div>
+            </div>
+            <div class="vote-count">1,872 ხმა</div>
+            <div class="vote-countdown">18 დღე</div>
+            <button class="vote-button" onclick="castVote(this)">
+              ხმის მიცემა
+            </button>
+          </div>
+        </div>
+
+        <div class="charity-card reveal">
+          <div class="charity-image">🌿</div>
+          <div class="charity-content">
+            <h3 class="charity-name">ტყის აღთავსება</h3>
+            <p class="charity-mission">ბუნების კონსერვაცია</p>
+            <div class="vote-progress">
+              <div class="vote-bar" style="--width: 48%"></div>
+            </div>
+            <div class="vote-count">1,634 ხმა</div>
+            <div class="vote-countdown">18 დღე</div>
+            <button class="vote-button" onclick="castVote(this)">
+              ხმის მიცემა
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparency Section -->
+    <section class="transparency-section">
+      <div class="transparency-inner">
+        <div style="text-align: center; margin-bottom: 3rem">
+          <div class="section-eyebrow">სახელმწიფო ფინანსი</div>
+          <h2 class="section-title">დამჭირი. ტრანსპარენტული. კეთილი.</h2>
+        </div>
+
+        <div class="transparency-grid">
+          <div class="trans-item">
+            <div class="trans-percentage">40%</div>
+            <div class="trans-label">ტყის აღდგენა</div>
+            <p class="trans-description">პირდაპირი ხეების დარგვა</p>
+            <div class="trans-bar">
+              <div class="trans-fill trans-fill-1"></div>
+            </div>
+          </div>
+
+          <div class="trans-item">
+            <div class="trans-percentage">40%</div>
+            <div class="trans-label">საზოგადოების კარგი</div>
+            <p class="trans-description">ადგილობრივი ეკონომიკა</p>
+            <div class="trans-bar">
+              <div class="trans-fill trans-fill-2"></div>
+            </div>
+          </div>
+
+          <div class="trans-item">
+            <div class="trans-percentage">20%</div>
+            <div class="trans-label">ოპერაციული</div>
+            <p class="trans-description">სამი და მხარდამჭერი</p>
+            <div class="trans-bar">
+              <div class="trans-fill trans-fill-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Member Dashboard -->
+    <section class="member-dashboard">
+      <div class="member-inner">
+        <div class="member-header">
+          <div class="section-eyebrow">კომუნიტი ეკოსისტემა</div>
+          <h2 class="section-title">როგორი გახდებით აქტიური ჩვენთან</h2>
+        </div>
+
+        <div class="member-stats-grid">
+          <div class="member-stat-card reveal">
+            <div class="member-stat-emoji">👥</div>
+            <div class="member-stat-value" data-target="3240">3,240</div>
+            <div class="member-stat-label">წევრი</div>
+          </div>
+          <div class="member-stat-card reveal">
+            <div class="member-stat-emoji">🚴</div>
+            <div class="member-stat-value" data-target="48">48</div>
+            <div class="member-stat-label">ექსპედიცია</div>
+          </div>
+          <div class="member-stat-card reveal">
+            <div class="member-stat-emoji">🌱</div>
+            <div class="member-stat-value" data-target="12500">12.5K</div>
+            <div class="member-stat-label">ხე</div>
+          </div>
+          <div class="member-stat-card reveal">
+            <div class="member-stat-emoji">💝</div>
+            <div class="member-stat-value" data-target="425">425</div>
+            <div class="member-stat-label">ოჯახი</div>
+          </div>
+          <div class="member-stat-card reveal">
+            <div class="member-stat-emoji">🌍</div>
+            <div class="member-stat-value" data-target="18">18</div>
+            <div class="member-stat-label">რეგიონი</div>
+          </div>
+        </div>
+
+        <div class="badges-section" style="margin-top: 5rem">
+          <h3 class="badges-title">კომუნიტი დიდებული</h3>
+          <div class="badges-grid">
+            <div class="badge reveal">
+              <div class="badge-icon">🌱</div>
+              <div class="badge-name">მიწის დამცველი</div>
+            </div>
+            <div class="badge reveal">
+              <div class="badge-icon">💚</div>
+              <div class="badge-name">ტყის მოთავე</div>
+            </div>
+            <div class="badge reveal">
+              <div class="badge-icon">🔥</div>
+              <div class="badge-name">გამოწვევის გამარჯვებული</div>
+            </div>
+            <div class="badge reveal">
+              <div class="badge-icon">👑</div>
+              <div class="badge-name">ისტორიის ქალწული</div>
+            </div>
+            <div class="badge reveal">
+              <div class="badge-icon">🌟</div>
+              <div class="badge-name">სიცოცხლის ამბასადორი</div>
+            </div>
+            <div class="badge reveal">
+              <div class="badge-icon">🏔️</div>
+              <div class="badge-name">ლეგენდა</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expeditions Section -->
+    <section class="expeditions-section" id="expeditions">
+      <div class="expeditions-inner">
+        <div class="expeditions-header">
+          <div class="section-eyebrow">კომუნიტი მოგზაურობა</div>
+          <h2 class="section-title">შემოგვიერთდი ჩვენს ეკსპედიციებზე</h2>
+        </div>
+
+        <div class="missions-grid">
+          <div class="mission-card reveal">
+            <div class="mission-badge">მთის აღდგენა</div>
+            <h3 class="mission-title">ბორჯომის აღდგენა</h3>
+            <div class="mission-goals">
+              <div class="mission-goal">500 ხე დარგვა</div>
+              <div class="mission-goal">ადგილობრივი ოჯახი</div>
+            </div>
+            <p class="mission-description">
+              კავკასიის ლამაზი მთის ტყეების აღდგენა. 16-18 ივნისი.
+            </p>
+            <button class="mission-cta" onclick="joinMission(this)">
+              შემოგვიერთდი
+            </button>
+          </div>
+
+          <div class="mission-card reveal">
+            <div class="mission-badge">საზოგადოება</div>
+            <h3 class="mission-title">სოფელში სამი</h3>
+            <div class="mission-goals">
+              <div class="mission-goal">მოზარდი განათლება</div>
+              <div class="mission-goal">ოჯახი დამხმარე</div>
+            </div>
+            <p class="mission-description">
+              ადგილობრივ სოფელში განვითარება. თანამშრომლობა.
+            </p>
+            <button class="mission-cta" onclick="joinMission(this)">
+              შემოგვიერთდი
+            </button>
+          </div>
+
+          <div class="mission-card reveal">
+            <div class="mission-badge">ბუნება</div>
+            <h3 class="mission-title">რაჭის ტყე</h3>
+            <div class="mission-goals">
+              <div class="mission-goal">300 ხე დარგვა</div>
+              <div class="mission-goal">ბიოდივერსიტეტი</div>
+            </div>
+            <p class="mission-description">
+              რაჭის ტყის აღთავსება. ბუნების კონსერვაცია.
+            </p>
+            <button class="mission-cta" onclick="joinMission(this)">
+              შემოგვიერთდი
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charity Profiles -->
+    <section class="profiles-section">
+      <div class="profiles-inner">
+        <div class="profiles-header">
+          <div class="section-eyebrow">ჩვენი პარტნერი</div>
+          <h2 class="section-title">ვისთან ვმუშაობთ ერთად</h2>
+        </div>
+
+        <div class="profiles-grid">
+          <div class="profile-card reveal">
+            <div class="profile-image">🌲</div>
+            <div class="profile-body">
+              <h3 class="profile-name">ტყის კერძო</h3>
+              <div class="profile-mission">ტყის კონსერვაცია</div>
+              <p class="profile-story">
+                40 წელი ეკოლოგიის დაცვაზე. კავკასიის მთებში მნიშვნელოვანი დაცვა.
+              </p>
+              <div class="profile-stats">
+                <div class="profile-stat">
+                  <div class="profile-stat-value">850</div>
+                  <div class="profile-stat-label">ჰექტარი</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-value">15</div>
+                  <div class="profile-stat-label">წელი</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-value">∞</div>
+                  <div class="profile-stat-label">მნიშვნელობა</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-card reveal">
+            <div class="profile-image">🏘️</div>
+            <div class="profile-body">
+              <h3 class="profile-name">მოსახლეობის კომუნიტი</h3>
+              <div class="profile-mission">სოციალური მხარდამჭერი</div>
+              <p class="profile-story">
+                რეგიონალური განვითარება. სოციალური კეთილმოწყობილია.
+              </p>
+              <div class="profile-stats">
+                <div class="profile-stat">
+                  <div class="profile-stat-value">425</div>
+                  <div class="profile-stat-label">ოჯახი</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-value">12</div>
+                  <div class="profile-stat-label">რეგიონი</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-value">100%</div>
+                  <div class="profile-stat-label">გულითი</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-card reveal">
+            <div class="profile-image">🌍</div>
+            <div class="profile-body">
+              <h3 class="profile-name">გლობალური პარტნერი</h3>
+              <div class="profile-mission">საქართველოს კლიმატი</div>
+              <p class="profile-story">
+                საქართველოს კლიმატული აქტივობა. მოთავილობა.
+              </p>
+              <div class="profile-stats">
+                <div class="profile-stat">
+                  <div class="profile-stat-value">18</div>
+                  <div class="profile-stat-label">რეგიონი</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-value">50</div>
+                  <div class="profile-stat-label">პარტნერი</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-value">🌱</div>
+                  <div class="profile-stat-label">შედეგი</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-section" id="join">
+      <div class="cta-inner">
+        <h2 class="cta-title">
+          დარგე <em>ხე</em>, აღადგენი <em>საქართველო</em>
+        </h2>
+        <p class="cta-sub">
+          თქვენი დღე მნიშვნელოვანია. გახდი ისტორიის ნაწილი. ტყე საქართველოში
+          დაბრუნდება თქვენი ხელით.
+        </p>
+        <button
+          class="btn-primary"
+          onclick="alert('დღეს შემოგვიერთდი! ფორმა მალე გახსნება.')"
+        >
+          დღეს შემოგვიერთდი
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-logo">სიცოცხლე</div>
+      <div class="footer-copy">
+        © 2024 სიცოცხლე | დარგე იმედი, აღადგენი მომავალი
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+  </body>
+</html>

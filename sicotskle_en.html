@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sicockhle - Planting Hope | Forest & Community</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="lang-switcher">
+      <button class="lang-btn active">EN</button>
+      <a href="sicotskle_ka.html" class="lang-btn">KA</a>
+    </div>
+    <!-- NAV -->
+    <nav id="nav">
+      <a href="index.html" class="nav-logo">
+        <svg class="nav-logo-leaf" viewBox="0 0 28 28" fill="none">
+          <path
+            d="M14 4C14 4 5 10 5 18C5 22.4 9.1 26 14 26C18.9 26 23 22.4 23 18C23 10 14 4 14 4Z"
+            fill="#2A5240"
+          />
+          <path
+            d="M14 26V14M14 14C14 14 10 11 8 9"
+            stroke="#C9A84C"
+            stroke-width="0.8"
+            stroke-linecap="round"
+          />
+        </svg>
+        სიცოცხლე
+      </a>
+      <div class="nav-links">
+        <a href="#impact">Impact</a>
+        <a href="#stories">Stories</a>
+        <a href="#voting">Vote</a>
+        <a href="#missions">Missions</a>
+        <a href="#">About</a>
+      </div>
+      <a href="#" class="nav-btn">Join the Movement</a>
+    </nav>
+
+    <!-- HERO: BALANCED SPLIT-SCREEN INTRO -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-forest-silhouette">
+        <svg
+          viewBox="0 0 1440 320"
+          preserveAspectRatio="xMidYMax slice"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          style="display: block; width: 100%; height: 320px"
+        >
+          <path
+            d="M0 320L60 200L100 240L150 160L200 220L260 140L320 200L380 130L440 180L500 120L550 170L600 110L660 160L720 100L780 150L840 90L900 140L960 80L1020 130L1080 70L1140 120L1200 60L1260 110L1320 55L1380 100L1440 60V320Z"
+            fill="#0d2718"
+            opacity="0.9"
+            style="animation: mistDrift 20s ease-in-out infinite alternate"
+          />
+          <path
+            d="M0 320L80 240L130 270L180 200L240 250L300 180L360 230L420 170L480 220L540 160L590 210L640 150L700 200L760 140L820 190L880 130L940 180L1000 120L1060 170L1120 105L1180 155L1240 90L1300 140L1360 80L1420 130L1440 100V320Z"
+            fill="#102a1e"
+            opacity="0.95"
+          />
+          <path
+            d="M0 320L40 290L80 270L120 280L160 260L200 275L250 255L300 270L350 250L400 265L450 248L500 260L560 245L620 258L680 242L740 255L800 240L860 252L920 238L980 250L1040 235L1100 248L1160 232L1220 245L1280 230L1340 242L1400 228L1440 235V320Z"
+            fill="#1C3D2E"
+            opacity="1"
+          />
+        </svg>
+      </div>
+      <div class="mist"></div>
+      <div class="mist-2"></div>
+      <div class="particles" id="particles"></div>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow">Georgia · Forest & Community Movement</p>
+        <h1 class="hero-title">We are <em>planting</em><br />hope</h1>
+        <p class="hero-subtitle">
+          One movement, two missions. 🌲 Restoring Georgia's forests. ❤️
+          Supporting communities in need. Every membership plants both.
+        </p>
+        <div class="hero-actions">
+          <a href="#" class="btn-primary">Become a Member</a>
+          <a href="#" class="btn-ghost">Learn Our Mission</a>
+        </div>
+      </div>
+
+      <div class="scroll-indicator">
+        <span>See Our Impact</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- STATS BAND -->
+    <div class="stats-band">
+      <div class="stat-item">
+        <span class="stat-num">18,400</span>
+        <span class="stat-label">Trees Planted</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">₾142,850</span>
+        <span class="stat-label">Donated to Charities</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">2,140</span>
+        <span class="stat-label">Community Members</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">24</span>
+        <span class="stat-label">Charities Supported</span>
+      </div>
+    </div>
+
+    <!-- UNIFIED IMPACT DASHBOARD - Equal Forest & Charity -->
+    <section class="impact-dashboard" id="impact">
+      <div class="impact-header">
+        <p class="section-eyebrow reveal" style="color: var(--gold-light)">
+          Real-Time Impact
+        </p>
+        <h2
+          class="section-title reveal reveal-delay-1"
+          style="color: var(--white)"
+        >
+          One mission, <em>two heartbeats</em>
+        </h2>
+      </div>
+      <div class="impact-grid">
+        <div class="impact-card reveal">
+          <span class="impact-emoji">🌲</span>
+          <span class="impact-value">18,400</span>
+          <span class="impact-label">Trees Planted</span>
+        </div>
+        <div class="impact-card reveal reveal-delay-1">
+          <span class="impact-emoji">❤️</span>
+          <span class="impact-value">₾142.8K</span>
+          <span class="impact-label">Donated to Charity</span>
+        </div>
+        <div class="impact-card reveal reveal-delay-2">
+          <span class="impact-emoji">👥</span>
+          <span class="impact-value">4,280</span>
+          <span class="impact-label">Families Helped</span>
+        </div>
+        <div class="impact-card reveal reveal-delay-3">
+          <span class="impact-emoji">🏕</span>
+          <span class="impact-value">28</span>
+          <span class="impact-label">Community Expeditions</span>
+        </div>
+        <div class="impact-card reveal">
+          <span class="impact-emoji">📚</span>
+          <span class="impact-value">156</span>
+          <span class="impact-label">Projects Completed</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALTERNATING STORYTELLING SECTION -->
+    <section class="story-section" id="stories">
+      <div class="section-inner">
+        <p class="section-eyebrow reveal">Connected Stories</p>
+        <h2
+          class="section-title reveal reveal-delay-1"
+          style="text-align: center; margin-bottom: 3rem"
+        >
+          Nature and humanity,<br /><em>intertwined</em>
+        </h2>
+
+        <!-- Story 1: Nature -->
+        <div class="story-block reveal">
+          <div class="story-visual">🌱</div>
+          <div class="story-content">
+            <div class="story-emoji">🌲</div>
+            <h3 class="story-title">Restoring Racha's Ancient Forests</h3>
+            <p class="story-text">
+              In the high forests of Racha, Georgia, centuries-old trees have
+              been harvested. Our community is planting 50,000 native trees over
+              the next five years, restoring habitat for endangered species and
+              capturing carbon for generations.
+            </p>
+            <p class="story-text">
+              <span class="story-highlight"
+                >Each member plants their first tree the day they join.</span
+              >
+              You will know exactly where it grows.
+            </p>
+          </div>
+        </div>
+
+        <!-- Story 2: Humanity -->
+        <div class="story-block reveal reveal-delay-1">
+          <div class="story-visual">👨‍👩‍👧</div>
+          <div class="story-content">
+            <div class="story-emoji">❤️</div>
+            <h3 class="story-title">Families Rising in Zugdidi</h3>
+            <p class="story-text">
+              In northwest Georgia, families are rebuilding after years of
+              hardship. Our charity partnerships provide education scholarships,
+              healthcare access, and vocational training. This month, we're
+              supporting 340 families with immediate needs.
+            </p>
+            <p class="story-text">
+              <span class="story-highlight"
+                >Your membership directly changes lives in real
+                communities.</span
+              >
+              You vote on who receives support each month.
+            </p>
+          </div>
+        </div>
+
+        <!-- Story 3: Together -->
+        <div class="story-block reveal">
+          <div class="story-visual">🤝</div>
+          <div class="story-content">
+            <div class="story-emoji">🌍</div>
+            <h3 class="story-title">
+              Community Missions: Planting Hope Together
+            </h3>
+            <p class="story-text">
+              Twice a year, our members gather for expeditions that plant trees
+              AND help local communities. Last spring, 60 members planted 2,000
+              trees while building a new school in a mountain village. They came
+              home changed.
+            </p>
+            <p class="story-text">
+              <span class="story-highlight"
+                >This is what a movement looks like.</span
+              >
+              Nature restored. Communities uplifted. All in one day.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MONTHLY COMMUNITY CHOICE - Voting Interface -->
+    <section class="voting-section" id="voting">
+      <div class="voting-header">
+        <p class="section-eyebrow reveal">This Month's Mission</p>
+        <h2 class="section-title reveal reveal-delay-1">
+          You decide where <em>heart meets action</em>
+        </h2>
+        <p
+          class="section-body reveal reveal-delay-2"
+          style="text-align: center; max-width: 600px; margin: 1.5rem auto 0"
+        >
+          Every month, our community votes for the next charity to receive
+          support. See the candidates, read their stories, and cast your vote.
+          Democracy in action.
+        </p>
+        <div
+          class="vote-countdown reveal reveal-delay-3"
+          style="text-align: center; margin-top: 2rem"
+        >
+          ⏱ Voting closes June 30
+        </div>
+      </div>
+
+      <div class="voting-grid">
+        <!-- Charity 1: Children's Hospital -->
+        <div class="charity-card reveal">
+          <div class="charity-image">👧🏥</div>
+          <div class="charity-content">
+            <h3 class="charity-name">Children's Hospital Foundation</h3>
+            <p class="charity-mission">
+              Providing life-saving pediatric care and cancer treatment to
+              children across Georgia.
+            </p>
+            <div class="vote-progress">
+              <div
+                class="vote-bar"
+                style="--width: 62%; animation-delay: 0.2s"
+              ></div>
+            </div>
+            <div class="vote-count">348 votes (62%)</div>
+            <button
+              class="vote-button voted"
+              onclick="event.target.textContent = '✓ Your Vote'"
+              data-votes="348"
+            >
+              ✓ Your Vote
+            </button>
+          </div>
+        </div>
+
+        <!-- Charity 2: Education Program -->
+        <div class="charity-card reveal reveal-delay-1">
+          <div class="charity-image">📚</div>
+          <div class="charity-content">
+            <h3 class="charity-name">Rural Education Initiative</h3>
+            <p class="charity-mission">
+              Building schools and providing scholarships in underserved
+              mountain communities.
+            </p>
+            <div class="vote-progress">
+              <div
+                class="vote-bar"
+                style="--width: 28%; animation-delay: 0.4s"
+              ></div>
+            </div>
+            <div class="vote-count">158 votes (28%)</div>
+            <button class="vote-button" onclick="castVote(this)">
+              Cast Vote
+            </button>
+          </div>
+        </div>
+
+        <!-- Charity 3: Animal Welfare -->
+        <div class="charity-card reveal reveal-delay-2">
+          <div class="charity-image">🐾</div>
+          <div class="charity-content">
+            <h3 class="charity-name">Wildlife Rehabilitation Center</h3>
+            <p class="charity-mission">
+              Rescuing and rehabilitating endangered species and traumatized
+              domestic animals.
+            </p>
+            <div class="vote-progress">
+              <div
+                class="vote-bar"
+                style="--width: 10%; animation-delay: 0.6s"
+              ></div>
+            </div>
+            <div class="vote-count">56 votes (10%)</div>
+            <button class="vote-button" onclick="castVote(this)">
+              Cast Vote
+            </button>
+          </div>
+        </div>
+
+        <!-- Charity 4: Elder Care -->
+        <div class="charity-card reveal">
+          <div class="charity-image">👵</div>
+          <div class="charity-content">
+            <h3 class="charity-name">Elder Care &amp; Dignity Program</h3>
+            <p class="charity-mission">
+              Ensuring lonely seniors receive medical care, meals, and community
+              connection.
+            </p>
+            <div class="vote-progress">
+              <div
+                class="vote-bar"
+                style="--width: 0%; animation-delay: 0.8s"
+              ></div>
+            </div>
+            <div class="vote-count">0 votes (0%)</div>
+            <button class="vote-button" onclick="castVote(this)">
+              Cast Vote
+            </button>
+          </div>
+        </div>
+
+        <!-- Charity 5: Medical Aid -->
+        <div class="charity-card reveal reveal-delay-1">
+          <div class="charity-image">⚕️</div>
+          <div class="charity-content">
+            <h3 class="charity-name">Mobile Medical Clinics</h3>
+            <p class="charity-mission">
+              Bringing healthcare to remote villages where hospitals are hours
+              away.
+            </p>
+            <div class="vote-progress">
+              <div
+                class="vote-bar"
+                style="--width: 0%; animation-delay: 1s"
+              ></div>
+            </div>
+            <div class="vote-count">0 votes (0%)</div>
+            <button class="vote-button" onclick="castVote(this)">
+              Cast Vote
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARITY PROFILES GALLERY -->
+    <section class="profiles-section">
+      <div class="profiles-inner">
+        <p class="section-eyebrow reveal">Partner Stories</p>
+        <h2
+          class="section-title reveal reveal-delay-1"
+          style="text-align: center; margin-bottom: 3rem"
+        >
+          The charities <em>we support</em>
+        </h2>
+
+        <div class="profiles-grid">
+          <!-- Profile 1: Children's Hospital -->
+          <div class="profile-card reveal">
+            <div class="profile-image">👧🏥</div>
+            <div class="profile-body">
+              <h3 class="profile-name">Children's Hospital</h3>
+              <p class="profile-mission">🏥 Healthcare for All</p>
+              <p class="profile-story">
+                Founded in 2008, this team of doctors provides emergency
+                pediatric care to children across Georgia, including cancer
+                treatment that would otherwise be inaccessible to mountain
+                families.
+              </p>
+              <div class="profile-stats">
+                <div class="profile-stat">
+                  <div class="profile-stat-value">12K+</div>
+                  <div class="profile-stat-label">Children Treated</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-value">95%</div>
+                  <div class="profile-stat-label">Survival Rate</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-value">₾120K</div>
+                  <div class="profile-stat-label">Invested</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile 2: Education -->
+          <div class="profile-card reveal reveal-delay-1">
+            <div class="profile-image">📚</div>
+            <div class="profile-body">
+              <h3 class="profile-name">Rural Education Initiative</h3>
+              <p class="profile-mission">📚 Knowledge for All</p>
+              <p class="profile-story">
+                Building schools in villages where children walk 8+ hours for
+                education. Over 2,000 students now have access to qualified
+                teachers thanks to this network.
+              </p>
+              <div class="profile-stats">
+                <div class="profile-stat">
+                  <div class="profile-stat-value">18</div>
+                  <div class="profile-stat-label">Schools Built</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-value">2.1K+</div>
+                  <div class="profile-stat-label">Students</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-value">₾56K</div>
+                  <div class="profile-stat-label">Invested</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile 3: Conservation -->
+          <div class="profile-card reveal reveal-delay-2">
+            <div class="profile-image">🐾</div>
+            <div class="profile-body">
+              <h3 class="profile-name">Wildlife Rehabilitation</h3>
+              <p class="profile-mission">🌿 Nature Preserved</p>
+              <p class="profile-story">
+                Rescuing endangered Caucasian leopards, brown bears, and other
+                species. This team rehabilitates animals and works with
+                communities to prevent human-wildlife conflict.
+              </p>
+              <div class="profile-stats">
+                <div class="profile-stat">
+                  <div class="profile-stat-value">340</div>
+                  <div class="profile-stat-label">Animals Rescued</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-value">28</div>
+                  <div class="profile-stat-label">Species Protected</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-value">₾34K</div>
+                  <div class="profile-stat-label">Invested</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DONATION TRANSPARENCY -->
+    <section class="transparency-section">
+      <div class="transparency-inner">
+        <p class="section-eyebrow reveal">This Month's Allocation</p>
+        <h2
+          class="section-title reveal reveal-delay-1"
+          style="text-align: center; margin-bottom: 1rem"
+        >
+          Where every donation <em>goes</em>
+        </h2>
+        <p
+          class="section-body reveal reveal-delay-2"
+          style="text-align: center; max-width: 700px; margin: 0 auto 3rem"
+        >
+          Total community contributions this month: <strong>₾42,850</strong>.
+          Trust is not given—it's earned through radical transparency.
+        </p>
+
+        <div class="trans-bar">
+          <div class="trans-fill trans-fill-1"></div>
+          <div class="trans-fill trans-fill-2"></div>
+          <div class="trans-fill trans-fill-3"></div>
+        </div>
+
+        <div class="transparency-grid">
+          <div class="trans-item reveal">
+            <span class="trans-percentage">40%</span>
+            <p class="trans-label">🌲 Forest Restoration</p>
+            <p class="trans-description">
+              ₾17,140 for tree planting, soil preparation, and habitat
+              restoration in Racha, Borjomi, and Tusheti.
+            </p>
+          </div>
+          <div class="trans-item reveal reveal-delay-1">
+            <span class="trans-percentage">40%</span>
+            <p class="trans-label">❤️ Community Charity</p>
+            <p class="trans-description">
+              ₾17,140 goes directly to this month's voted charity. Schools,
+              hospitals, wildlife—you decided.
+            </p>
+          </div>
+          <div class="trans-item reveal reveal-delay-2">
+            <span class="trans-percentage">20%</span>
+            <p class="trans-label">⚙️ Operations</p>
+            <p class="trans-description">
+              ₾8,570 for team salaries, equipment, technology, and expedition
+              logistics to keep this movement alive.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="reveal reveal-delay-3"
+          style="text-align: center; margin-top: 4rem"
+        >
+          <p
+            style="
+              font-size: 0.9rem;
+              color: var(--text-muted);
+              line-height: 1.8;
+              max-width: 700px;
+              margin: 0 auto;
+            "
+          >
+            Every receipt, every forest survey, every charity report is
+            published on our site. <br />
+            <strong style="color: var(--forest)"
+              >Transparency is not a policy. It is our identity.</strong
+            >
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBER DASHBOARD - Personal Impact Tracker -->
+    <section class="member-dashboard">
+      <div class="member-inner">
+        <div class="member-header">
+          <p class="section-eyebrow reveal">Member Experience</p>
+          <h2
+            class="section-title reveal reveal-delay-1"
+            style="text-align: center"
+          >
+            Your <em>personal impact</em> dashboard
+          </h2>
+        </div>
+
+        <div class="member-stats-grid">
+          <div class="member-stat-card reveal">
+            <div class="member-stat-emoji">🌲</div>
+            <div class="member-stat-value">47</div>
+            <div class="member-stat-label">Trees Planted</div>
+          </div>
+          <div class="member-stat-card reveal reveal-delay-1">
+            <div class="member-stat-emoji">❤️</div>
+            <div class="member-stat-value">₾1,280</div>
+            <div class="member-stat-label">Charity Contributed</div>
+          </div>
+          <div class="member-stat-card reveal reveal-delay-2">
+            <div class="member-stat-emoji">🏕</div>
+            <div class="member-stat-value">3</div>
+            <div class="member-stat-label">Expeditions Attended</div>
+          </div>
+          <div class="member-stat-card reveal reveal-delay-3">
+            <div class="member-stat-emoji">🗳</div>
+            <div class="member-stat-value">8</div>
+            <div class="member-stat-label">Votes Cast</div>
+          </div>
+          <div class="member-stat-card reveal">
+            <div class="member-stat-emoji">👨‍👩‍👧</div>
+            <div class="member-stat-value">23</div>
+            <div class="member-stat-label">Lives Impacted</div>
+          </div>
+        </div>
+
+        <div class="badges-section">
+          <h3 class="badges-title reveal reveal-delay-1">Your Achievements</h3>
+          <div class="badges-grid">
+            <div class="badge reveal">
+              <div class="badge-icon">🌲</div>
+              <div class="badge-name">Forest Builder</div>
+            </div>
+            <div class="badge reveal reveal-delay-1">
+              <div class="badge-icon">❤️</div>
+              <div class="badge-name">Community Helper</div>
+            </div>
+            <div class="badge reveal reveal-delay-2">
+              <div class="badge-icon">💚</div>
+              <div class="badge-name">First Donation</div>
+            </div>
+            <div class="badge reveal reveal-delay-3">
+              <div class="badge-icon">🌳</div>
+              <div class="badge-name">100 Trees</div>
+            </div>
+            <div class="badge reveal">
+              <div class="badge-icon">🗳</div>
+              <div class="badge-name">10 Charity Votes</div>
+            </div>
+            <div class="badge reveal reveal-delay-1">
+              <div class="badge-icon">🏕</div>
+              <div class="badge-name">Expedition Volunteer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY MISSIONS - Expeditions + Charity -->
+    <section class="expeditions-section" id="missions">
+      <div class="expeditions-inner">
+        <div class="expeditions-header">
+          <p class="section-eyebrow reveal">Real-World Impact</p>
+          <h2
+            class="section-title reveal reveal-delay-1"
+            style="text-align: center"
+          >
+            Community Missions:<br /><em>Nature & Charity Together</em>
+          </h2>
+        </div>
+
+        <div class="missions-grid">
+          <!-- Mission 1: Plant & Build -->
+          <div class="mission-card reveal">
+            <span class="mission-badge">June 2024</span>
+            <h3 class="mission-title">Racha Reforestation & School Building</h3>
+            <div class="mission-goals">
+              <div class="mission-goal">Plant 2,000 trees</div>
+              <div class="mission-goal">Build school benches</div>
+            </div>
+            <p class="mission-description">
+              Join 80 members in Racha's high forests. Plant native spruce and
+              fir trees, then spend the afternoon building desks and shelves for
+              a mountain school serving 200 children. Lunch cooked over an open
+              fire.
+            </p>
+            <button class="mission-cta">Join & Volunteer</button>
+          </div>
+
+          <!-- Mission 2: Forest + Healthcare -->
+          <div class="mission-card reveal reveal-delay-1">
+            <span class="mission-badge">August 2024</span>
+            <h3 class="mission-title">
+              Borjomi Forest Restoration &amp; Medical Clinic
+            </h3>
+            <div class="mission-goals">
+              <div class="mission-goal">Restore 3,500 trees</div>
+              <div class="mission-goal">Support health screening</div>
+            </div>
+            <p class="mission-description">
+              Work alongside foresters to rehabilitate a fire-damaged area, then
+              partner with mobile clinics to provide free health screenings to
+              villagers. Every action connected to healing.
+            </p>
+            <button class="mission-cta">Join & Volunteer</button>
+          </div>
+
+          <!-- Mission 3: Trail + Animal Sanctuary -->
+          <div class="mission-card reveal reveal-delay-2">
+            <span class="mission-badge">September 2024</span>
+            <h3 class="mission-title">Tusheti Hiking &amp; Wildlife Support</h3>
+            <div class="mission-goals">
+              <div class="mission-goal">Maintain forest trails</div>
+              <div class="mission-goal">Support refuge animals</div>
+            </div>
+            <p class="mission-description">
+              Hike through ancient forests of Tusheti while maintaining trails
+              for future visitors. Help with animal rehabilitation work and
+              learn about conservation efforts protecting Caucasian wildlife.
+            </p>
+            <button class="mission-cta">Join & Volunteer</button>
+          </div>
+
+          <!-- Mission 4: Planting + Delivering -->
+          <div class="mission-card reveal reveal-delay-3">
+            <span class="mission-badge">October 2024</span>
+            <h3 class="mission-title">Forest Planting &amp; Supply Delivery</h3>
+            <div class="mission-goals">
+              <div class="mission-goal">Plant 1,500 trees</div>
+              <div class="mission-goal">Deliver supplies to village</div>
+            </div>
+            <p class="mission-description">
+              Combine environmental restoration with direct community aid. Plant
+              trees in the morning, then drive supplies (books, food, medical
+              items) to a remote village in the afternoon.
+            </p>
+            <button class="mission-cta">Join & Volunteer</button>
+          </div>
+
+          <!-- Mission 5: Education + Restoration -->
+          <div class="mission-card reveal">
+            <span class="mission-badge">November 2024</span>
+            <h3 class="mission-title">
+              Forest Education &amp; Scholarship Day
+            </h3>
+            <div class="mission-goals">
+              <div class="mission-goal">Lead nature lessons</div>
+              <div class="mission-goal">Scholarship presentations</div>
+            </div>
+            <p class="mission-description">
+              Teach local school children about forest ecosystems, then present
+              scholarships to top students. Connect the next generation to both
+              nature and opportunity.
+            </p>
+            <button class="mission-cta">Join & Volunteer</button>
+          </div>
+
+          <!-- Mission 6: Seasonal Festival -->
+          <div class="mission-card reveal reveal-delay-1">
+            <span class="mission-badge">December 2024</span>
+            <h3 class="mission-title">
+              Winter Forest Festival &amp; Community Celebration
+            </h3>
+            <div class="mission-goals">
+              <div class="mission-goal">Plant winter seedlings</div>
+              <div class="mission-goal">Celebrate together</div>
+            </div>
+            <p class="mission-description">
+              Work and celebration together. Plant seeds for spring growth, then
+              join villagers and fellow members for food, music, and stories
+              around a fire. Remember why we do this.
+            </p>
+            <button class="mission-cta">Join & Celebrate</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta-section">
+      <div class="cta-inner">
+        <h2 class="cta-title reveal">
+          The world needs us<br /><em>both ways</em>
+        </h2>
+        <p class="cta-sub reveal reveal-delay-1">
+          Join a movement where ordinary people restore forests and lift
+          communities. Not separately. Together. Your first tree is planted the
+          day you join. Your first vote matters immediately.
+        </p>
+        <div
+          style="
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+          "
+          class="reveal reveal-delay-2"
+        >
+          <a href="#" class="btn-primary">Become a Member</a>
+          <a href="#" class="btn-ghost">See Transparency Report</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <span class="footer-logo">სიცოცხლე · Planting Hope</span>
+      <span class="footer-copy"
+        >Forest restoration & community support, united in Georgia.</span
+      >
+      <span class="footer-copy">© 2024</span>
+    </footer>
+
+    <script>
+      // Particle system
+      const container = document.getElementById("particles");
+      const N = 22;
+      for (let i = 0; i < N; i++) {
+        const p = document.createElement("div");
+        p.className = "particle";
+        const size = 2 + Math.random() * 3;
+        const x = Math.random() * 100;
+        const delay = Math.random() * 18;
+        const dur = 12 + Math.random() * 16;
+        const drift = (Math.random() - 0.5) * 120;
+        p.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${x}%;bottom:-10px;
+      --drift:${drift}px;
+      animation-duration:${dur}s;
+      animation-delay:-${delay}s;
+      opacity:${0.2 + Math.random() * 0.4};
+    `;
+        container.appendChild(p);
+      }
+
+      // Scroll reveal
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      reveals.forEach((el) => observer.observe(el));
+
+      // Nav scroll
+      const nav = document.getElementById("nav");
+      window.addEventListener("scroll", () => {
+        nav.style.background =
+          window.scrollY > 60
+            ? "rgba(245, 240, 230, 0.95)"
+            : "rgba(245, 240, 230, 0.85)";
+      });
+
+      // Vote functionality
+      function castVote(btn) {
+        if (!btn.classList.contains("voted")) {
+          document.querySelectorAll(".vote-button.voted").forEach((b) => {
+            b.classList.remove("voted");
+            b.textContent = "Cast Vote";
+          });
+          btn.classList.add("voted");
+          btn.textContent = "✓ Your Vote";
+        }
+      }
+
+      // Animated stat counters
+      const statNums = document.querySelectorAll(
+        ".stat-num, .impact-value, .member-stat-value, .trans-percentage",
+      );
+      const statObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting && !e.target.animated) {
+              e.target.animated = true;
+              e.target.style.animation = "counterUp 0.6s ease forwards";
+              statObserver.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.5 },
+      );
+      statNums.forEach((n) => statObserver.observe(n));
+
+      // Mission CTA handlers
+      document.querySelectorAll(".mission-cta").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          alert(
+            "🌲 Thanks for your interest! Our team will contact you at your registered email with expedition details.",
+          );
+        });
+      });
+    </script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

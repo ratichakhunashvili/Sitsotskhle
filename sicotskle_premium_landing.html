@@ -1,0 +1,2603 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>სიცოცხლე - Planting Hope | Forest & Community</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --cream: #f5f0e6;
+        --cream-dark: #eae3d3;
+        --forest: #1c3d2e;
+        --forest-mid: #2a5240;
+        --forest-light: #3d6b52;
+        --gold: #c9a84c;
+        --gold-light: #dfc07a;
+        --bark: #7a5c3a;
+        --text-primary: #1a1a18;
+        --text-muted: #6b6457;
+        --white: #fdfaf5;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Jost", sans-serif;
+        background: var(--cream);
+        color: var(--text-primary);
+        overflow-x: hidden;
+        font-weight: 300;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 1.5rem 3rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(245, 240, 230, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+        transition: all 0.4s ease;
+      }
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: var(--forest);
+        letter-spacing: 0.02em;
+        text-decoration: none;
+      }
+      .nav-logo-leaf {
+        width: 28px;
+        height: 28px;
+        position: relative;
+        animation: leafSway 4s ease-in-out infinite;
+        transform-origin: bottom center;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 2.5rem;
+      }
+      .nav-links a {
+        font-size: 0.85rem;
+        font-weight: 400;
+        color: var(--text-muted);
+        text-decoration: none;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        transition: color 0.3s ease;
+        position: relative;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--gold);
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+        transform-origin: center;
+      }
+      .nav-links a:hover {
+        color: var(--forest);
+      }
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+      }
+      .nav-btn {
+        padding: 0.6rem 1.6rem;
+        border: 1px solid var(--forest);
+        background: transparent;
+        color: var(--forest);
+        font-family: "Jost", sans-serif;
+        font-size: 0.82rem;
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.35s ease;
+        border-radius: 0;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .nav-btn:hover {
+        background: var(--forest);
+        color: var(--cream);
+        transform: translateY(-1px);
+        box-shadow: 0 8px 24px rgba(28, 61, 46, 0.2);
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          175deg,
+          #1c3d2e 0%,
+          #0f2219 55%,
+          #1a1a18 100%
+        );
+        z-index: 0;
+      }
+      /* Forest horizon line */
+      .hero-forest-silhouette {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 2;
+        pointer-events: none;
+      }
+      /* Floating particles */
+      .particles {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        pointer-events: none;
+      }
+      .particle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(201, 168, 76, 0.4);
+        animation: floatUp linear infinite;
+      }
+
+      /* Mist layers */
+      .mist {
+        position: absolute;
+        bottom: 0;
+        left: -10%;
+        right: -10%;
+        height: 35%;
+        z-index: 4;
+        pointer-events: none;
+        background: linear-gradient(
+          to top,
+          rgba(245, 240, 230, 0.18) 0%,
+          transparent 100%
+        );
+        animation: mistDrift 12s ease-in-out infinite alternate;
+      }
+      .mist-2 {
+        position: absolute;
+        bottom: 8%;
+        left: -15%;
+        right: -15%;
+        height: 28%;
+        z-index: 4;
+        pointer-events: none;
+        background: linear-gradient(
+          to top,
+          rgba(245, 240, 230, 0.1) 0%,
+          transparent 100%
+        );
+        animation: mistDrift 18s ease-in-out infinite alternate-reverse;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        padding: 8rem 2rem 6rem;
+        max-width: 760px;
+      }
+      .hero-eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--gold-light);
+        font-weight: 400;
+        margin-bottom: 2rem;
+        opacity: 0;
+        animation: fadeUp 1s ease forwards 0.3s;
+      }
+      .hero-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(3rem, 7vw, 5.5rem);
+        font-weight: 300;
+        line-height: 1.1;
+        color: var(--white);
+        margin-bottom: 1.8rem;
+        letter-spacing: -0.01em;
+        opacity: 0;
+        animation: fadeUp 1s ease forwards 0.55s;
+      }
+      .hero-title em {
+        font-style: italic;
+        color: var(--gold-light);
+        font-weight: 300;
+      }
+      .hero-subtitle {
+        font-size: 1rem;
+        line-height: 1.75;
+        color: rgba(253, 250, 245, 0.65);
+        max-width: 480px;
+        margin: 0 auto 3rem;
+        font-weight: 300;
+        opacity: 0;
+        animation: fadeUp 1s ease forwards 0.75s;
+      }
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        opacity: 0;
+        animation: fadeUp 1s ease forwards 0.95s;
+      }
+      .btn-primary {
+        padding: 0.9rem 2.4rem;
+        background: var(--gold);
+        color: #1a1a18;
+        font-family: "Jost", sans-serif;
+        font-size: 0.82rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        border: none;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        text-decoration: none;
+        display: inline-block;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-primary::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, 0);
+        transition: background 0.3s;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(201, 168, 76, 0.4);
+      }
+      .btn-primary:hover::before {
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .btn-ghost {
+        padding: 0.9rem 2.4rem;
+        background: transparent;
+        color: rgba(253, 250, 245, 0.85);
+        font-family: "Jost", sans-serif;
+        font-size: 0.82rem;
+        font-weight: 400;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        border: 1px solid rgba(253, 250, 245, 0.3);
+        cursor: pointer;
+        transition: all 0.4s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-ghost:hover {
+        border-color: rgba(253, 250, 245, 0.7);
+        color: var(--white);
+        transform: translateY(-2px);
+      }
+
+      /* SCROLL INDICATOR */
+      .scroll-indicator {
+        position: absolute;
+        bottom: 2.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        color: rgba(253, 250, 245, 0.35);
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        animation: fadeIn 1s ease forwards 2s;
+        opacity: 0;
+      }
+      .scroll-line {
+        width: 1px;
+        height: 48px;
+        background: rgba(253, 250, 245, 0.2);
+        position: relative;
+        overflow: hidden;
+      }
+      .scroll-line::after {
+        content: "";
+        position: absolute;
+        top: -100%;
+        left: 0;
+        right: 0;
+        height: 100%;
+        background: var(--gold-light);
+        animation: scrollDown 2s ease-in-out infinite;
+      }
+
+      /* STATS BAND */
+      .stats-band {
+        background: var(--forest);
+        padding: 3.5rem 4rem;
+        display: flex;
+        justify-content: center;
+        gap: 0;
+        position: relative;
+        z-index: 5;
+      }
+      .stats-band::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+      }
+      .stat-item {
+        flex: 1;
+        max-width: 220px;
+        text-align: center;
+        padding: 0 2.5rem;
+        position: relative;
+      }
+      .stat-item + .stat-item::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 10%;
+        bottom: 10%;
+        width: 1px;
+        background: rgba(201, 168, 76, 0.2);
+      }
+      .stat-num {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 3rem;
+        font-weight: 300;
+        color: var(--gold-light);
+        line-height: 1;
+        margin-bottom: 0.5rem;
+        display: block;
+      }
+      .stat-label {
+        font-size: 0.72rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgba(245, 240, 230, 0.45);
+        font-weight: 400;
+      }
+
+      /* SECTION BASE */
+      section {
+        position: relative;
+      }
+      .section-inner {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 7rem 3rem;
+      }
+      .section-eyebrow {
+        font-size: 0.68rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 1.2rem;
+        font-weight: 400;
+      }
+      .section-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2.2rem, 4vw, 3.2rem);
+        font-weight: 300;
+        line-height: 1.2;
+        color: var(--forest);
+        margin-bottom: 1.5rem;
+      }
+      .section-title em {
+        font-style: italic;
+      }
+      .section-body {
+        font-size: 1rem;
+        line-height: 1.85;
+        color: var(--text-muted);
+        max-width: 520px;
+        font-weight: 300;
+      }
+
+      /* MISSION SPLIT */
+      .mission {
+        background: var(--white);
+      }
+      .mission-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: center;
+      }
+      .mission-visual {
+        position: relative;
+        height: 480px;
+      }
+      .mission-ring {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.06;
+        border: 1px solid var(--forest);
+        animation: ringPulse 4s ease-in-out infinite;
+      }
+      .mission-ring-1 {
+        inset: 10%;
+        animation-delay: 0s;
+      }
+      .mission-ring-2 {
+        inset: 20%;
+        animation-delay: 0.7s;
+      }
+      .mission-ring-3 {
+        inset: 32%;
+        animation-delay: 1.4s;
+      }
+      .mission-center {
+        position: absolute;
+        inset: 42%;
+        background: var(--forest-mid);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mission-center svg {
+        width: 36px;
+        height: 36px;
+      }
+      .mission-leaf-orbit {
+        position: absolute;
+        inset: 0;
+        animation: orbitSpin 18s linear infinite;
+      }
+      .mission-leaf-orbit-2 {
+        position: absolute;
+        inset: 5%;
+        animation: orbitSpin 28s linear infinite reverse;
+      }
+
+      /* CARDS */
+      .cards-section {
+        background: var(--cream);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 4rem;
+      }
+      .card {
+        background: var(--white);
+        border: 1px solid rgba(122, 92, 58, 0.1);
+        padding: 2.5rem 2rem;
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.4s ease,
+          box-shadow 0.4s ease;
+        cursor: default;
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        transform: scaleX(0);
+        transition: transform 0.5s ease;
+      }
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 24px 60px rgba(28, 61, 46, 0.1);
+      }
+      .card:hover::before {
+        transform: scaleX(1);
+      }
+      .card-icon {
+        margin-bottom: 1.8rem;
+      }
+      .card-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.5rem;
+        font-weight: 400;
+        color: var(--forest);
+        margin-bottom: 1rem;
+      }
+      .card-body {
+        font-size: 0.9rem;
+        line-height: 1.8;
+        color: var(--text-muted);
+        font-weight: 300;
+      }
+      .card-num {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.8rem;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 4rem;
+        font-weight: 300;
+        color: rgba(28, 61, 46, 0.05);
+        line-height: 1;
+      }
+
+      /* TIMELINE / LEGACY */
+      .legacy-section {
+        background: var(--forest);
+        padding: 7rem 3rem;
+      }
+      .legacy-inner {
+        max-width: 1140px;
+        margin: 0 auto;
+      }
+      .legacy-header {
+        margin-bottom: 5rem;
+      }
+      .legacy-header .section-eyebrow {
+        color: var(--gold);
+      }
+      .legacy-header .section-title {
+        color: var(--white);
+      }
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        position: relative;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        top: 28px;
+        left: 12.5%;
+        right: 12.5%;
+        height: 1px;
+        background: rgba(201, 168, 76, 0.2);
+      }
+      .timeline-item {
+        text-align: center;
+        padding: 0 1.5rem;
+      }
+      .timeline-dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--forest);
+        border: 1.5px solid var(--gold);
+        margin: 0 auto 1.5rem;
+        position: relative;
+        z-index: 2;
+        transition: transform 0.3s ease;
+      }
+      .timeline-dot.active {
+        background: var(--gold);
+        transform: scale(1.4);
+      }
+      .timeline-item:hover .timeline-dot {
+        transform: scale(1.3);
+      }
+      .timeline-year {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--gold-light);
+        margin-bottom: 0.5rem;
+      }
+      .timeline-text {
+        font-size: 0.82rem;
+        color: rgba(245, 240, 230, 0.5);
+        line-height: 1.6;
+        font-weight: 300;
+      }
+
+      /* DASHBOARD PREVIEW */
+      .dash-section {
+        background: var(--cream-dark);
+        overflow: hidden;
+      }
+      .dash-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 4rem;
+        align-items: center;
+      }
+      .dash-mockup {
+        background: var(--white);
+        border: 1px solid rgba(122, 92, 58, 0.12);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 32px 80px rgba(28, 61, 46, 0.12);
+        transform: perspective(900px) rotateY(6deg) rotateX(2deg);
+        transition: transform 0.5s ease;
+      }
+      .dash-mockup:hover {
+        transform: perspective(900px) rotateY(2deg) rotateX(1deg);
+      }
+      .dash-topbar {
+        background: var(--forest);
+        padding: 1rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+      .dash-topbar-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+      .dash-topbar-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 0.9rem;
+        color: rgba(245, 240, 230, 0.7);
+        margin-left: auto;
+        font-weight: 400;
+      }
+      .dash-body {
+        padding: 1.5rem;
+      }
+      .dash-greeting {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin-bottom: 0.3rem;
+        letter-spacing: 0.05em;
+      }
+      .dash-hero-stat {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 3rem;
+        font-weight: 300;
+        color: var(--forest);
+        line-height: 1;
+        margin-bottom: 1.5rem;
+      }
+      .dash-hero-stat span {
+        font-size: 1rem;
+        font-weight: 400;
+        color: var(--gold);
+        margin-left: 0.4rem;
+        vertical-align: middle;
+      }
+      .dash-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8rem;
+      }
+      .dash-card-mini {
+        background: var(--cream);
+        padding: 1rem 1.1rem;
+        border: 1px solid rgba(122, 92, 58, 0.08);
+        border-radius: 8px;
+      }
+      .dash-card-label {
+        font-size: 0.68rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 0.5rem;
+      }
+      .dash-card-val {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.4rem;
+        font-weight: 400;
+        color: var(--forest);
+      }
+      .dash-nav-pills {
+        display: flex;
+        gap: 0.4rem;
+        margin-top: 1.2rem;
+        flex-wrap: wrap;
+      }
+      .dash-pill {
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.35rem 0.85rem;
+        border: 1px solid rgba(122, 92, 58, 0.15);
+        color: var(--text-muted);
+        border-radius: 100px;
+        cursor: pointer;
+        transition: all 0.25s;
+      }
+      .dash-pill:hover,
+      .dash-pill.active {
+        background: var(--forest);
+        color: var(--cream);
+        border-color: var(--forest);
+      }
+
+      /* MOBILE MOCKUP */
+      .mobile-section {
+        background: var(--white);
+        overflow: hidden;
+      }
+      .mobile-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+      .phone-wrap {
+        display: flex;
+        justify-content: center;
+      }
+      .phone {
+        width: 240px;
+        background: var(--forest);
+        border-radius: 36px;
+        overflow: hidden;
+        box-shadow: 0 48px 100px rgba(28, 61, 46, 0.25);
+        border: 4px solid #0a1f15;
+        animation: phoneFloat 5s ease-in-out infinite;
+      }
+      .phone-notch {
+        background: #0a1f15;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .phone-notch-pill {
+        width: 60px;
+        height: 10px;
+        background: #0a1f15;
+        border-radius: 5px;
+      }
+      .phone-screen {
+        background: var(--cream);
+        padding: 1.2rem 1rem;
+        min-height: 420px;
+      }
+      .phone-logo {
+        text-align: center;
+        margin-bottom: 1rem;
+      }
+      .phone-logo-text {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--forest);
+      }
+      .phone-count {
+        text-align: center;
+        margin: 1.5rem 0;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2.8rem;
+        font-weight: 300;
+        color: var(--forest);
+        line-height: 1;
+      }
+      .phone-count small {
+        display: block;
+        font-size: 0.65rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        font-family: "Jost", sans-serif;
+        margin-top: 0.3rem;
+      }
+      .phone-tree-row {
+        display: flex;
+        justify-content: center;
+        gap: 0.4rem;
+        margin: 1.5rem 0;
+        flex-wrap: wrap;
+        padding: 0 0.5rem;
+      }
+      .phone-tree-icon {
+        font-size: 1.2rem;
+        opacity: 0.8;
+        animation: treeSway 3s ease-in-out infinite;
+      }
+      .phone-tree-icon:nth-child(2) {
+        animation-delay: 0.3s;
+      }
+      .phone-tree-icon:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+      .phone-tree-icon:nth-child(4) {
+        animation-delay: 0.9s;
+      }
+      .phone-tree-icon:nth-child(5) {
+        animation-delay: 1.2s;
+      }
+      .phone-tree-icon:nth-child(6) {
+        animation-delay: 0.45s;
+      }
+      .phone-tree-icon:nth-child(7) {
+        animation-delay: 0.75s;
+      }
+      .phone-bottom-nav {
+        display: flex;
+        justify-content: space-around;
+        background: var(--white);
+        padding: 0.8rem 0.5rem;
+        border-top: 1px solid rgba(122, 92, 58, 0.1);
+        margin-top: 1rem;
+        border-radius: 0 0 24px 24px;
+      }
+      .phone-nav-item {
+        text-align: center;
+        font-size: 0.55rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+      .phone-nav-item.active {
+        color: var(--forest);
+      }
+
+      /* CTA FINAL */
+      .cta-section {
+        background: linear-gradient(
+          165deg,
+          #0f2219 0%,
+          #1c3d2e 60%,
+          #0a1a11 100%
+        );
+        padding: 8rem 3rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at 50% 0%,
+          rgba(201, 168, 76, 0.08) 0%,
+          transparent 60%
+        );
+      }
+      .cta-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 640px;
+        margin: 0 auto;
+      }
+      .cta-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 300;
+        color: var(--white);
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+      }
+      .cta-title em {
+        font-style: italic;
+        color: var(--gold-light);
+      }
+      .cta-sub {
+        font-size: 0.95rem;
+        color: rgba(245, 240, 230, 0.5);
+        margin-bottom: 3rem;
+        line-height: 1.7;
+        font-weight: 300;
+      }
+
+      /* FOOTER */
+      footer {
+        background: #0a1f15;
+        padding: 3rem 4rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid rgba(201, 168, 76, 0.1);
+      }
+      .footer-logo {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.1rem;
+        color: rgba(245, 240, 230, 0.5);
+        font-weight: 400;
+      }
+      .footer-copy {
+        font-size: 0.72rem;
+        color: rgba(245, 240, 230, 0.25);
+        letter-spacing: 0.08em;
+      }
+
+      /* ANIMATIONS */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes leafSway {
+        0%,
+        100% {
+          transform: rotate(-5deg);
+        }
+        50% {
+          transform: rotate(5deg);
+        }
+      }
+      @keyframes floatUp {
+        0% {
+          opacity: 0;
+          transform: translateY(0) translateX(0) scale(0);
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 0.6;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-90vh) translateX(var(--drift, 20px)) scale(1);
+        }
+      }
+      @keyframes scrollDown {
+        0% {
+          top: -100%;
+        }
+        100% {
+          top: 100%;
+        }
+      }
+      @keyframes orbitSpin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes ringPulse {
+        0%,
+        100% {
+          opacity: 0.04;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.09;
+          transform: scale(1.015);
+        }
+      }
+      @keyframes phoneFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+      @keyframes treeSway {
+        0%,
+        100% {
+          transform: rotate(-4deg) translateX(-1px);
+        }
+        50% {
+          transform: rotate(4deg) translateX(1px);
+        }
+      }
+      @keyframes mistDrift {
+        from {
+          transform: translateX(-3%);
+          opacity: 0.6;
+        }
+        to {
+          transform: translateX(3%);
+          opacity: 1;
+        }
+      }
+      @keyframes counterUp {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* REVEAL animations on scroll */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-delay-1 {
+        transition-delay: 0.15s;
+      }
+      .reveal-delay-2 {
+        transition-delay: 0.3s;
+      }
+      .reveal-delay-3 {
+        transition-delay: 0.45s;
+      }
+
+      /* IMPACT DASHBOARD */
+      .impact-dashboard {
+        background: linear-gradient(
+          135deg,
+          #1c3d2e 0%,
+          #2a5240 50%,
+          #0f2219 100%
+        );
+        padding: 7rem 3rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .impact-dashboard::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse at 20% 50%,
+            rgba(201, 168, 76, 0.05) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 80% 50%,
+            rgba(201, 168, 76, 0.03) 0%,
+            transparent 50%
+          );
+      }
+      .impact-header {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        margin-bottom: 4.5rem;
+      }
+      .impact-header .section-eyebrow {
+        color: var(--gold-light);
+      }
+      .impact-header .section-title {
+        color: var(--white);
+      }
+      .impact-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 2rem;
+        position: relative;
+        z-index: 2;
+        max-width: 1140px;
+        margin: 0 auto;
+      }
+      .impact-card {
+        background: rgba(245, 240, 230, 0.08);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(201, 168, 76, 0.2);
+        border-radius: 12px;
+        padding: 2rem 1.5rem;
+        text-align: center;
+        transition: all 0.4s ease;
+        cursor: default;
+      }
+      .impact-card:hover {
+        background: rgba(245, 240, 230, 0.12);
+        border-color: rgba(201, 168, 76, 0.4);
+        transform: translateY(-8px);
+      }
+      .impact-emoji {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+      .impact-value {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2.8rem;
+        font-weight: 300;
+        color: var(--gold-light);
+        line-height: 1;
+        margin-bottom: 0.5rem;
+        display: block;
+      }
+      .impact-label {
+        font-size: 0.75rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: rgba(245, 240, 230, 0.5);
+      }
+
+      /* STORY BLOCKS */
+      .story-section {
+        background: var(--cream);
+        padding: 7rem 3rem;
+      }
+      .story-block {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: center;
+        margin: 6rem auto;
+        max-width: 1140px;
+      }
+      .story-block:nth-child(even) {
+        grid-template-columns: 1fr 1fr;
+      }
+      .story-block:nth-child(even) .story-visual {
+        order: 2;
+      }
+      .story-visual {
+        background: linear-gradient(135deg, #1c3d2e 0%, #3d6b52 100%);
+        height: 420px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 120px;
+        position: relative;
+        overflow: hidden;
+      }
+      .story-visual::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          45deg,
+          transparent 30%,
+          rgba(201, 168, 76, 0.1) 50%,
+          transparent 70%
+        );
+        animation: shimmer 3s infinite;
+      }
+      .story-content {
+        position: relative;
+        z-index: 2;
+      }
+      .story-emoji {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+      .story-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2rem;
+        font-weight: 300;
+        color: var(--forest);
+        margin-bottom: 1rem;
+      }
+      .story-text {
+        font-size: 1rem;
+        line-height: 1.85;
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+      }
+      .story-highlight {
+        color: var(--forest);
+        font-weight: 400;
+      }
+
+      /* COMMUNITY CHOICE VOTING */
+      .voting-section {
+        background: linear-gradient(165deg, #f5f0e6 0%, #eae3d3 100%);
+        padding: 7rem 3rem;
+      }
+      .voting-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+      .voting-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        max-width: 1140px;
+        margin: 0 auto;
+      }
+      .charity-card {
+        background: var(--white);
+        border: 1.5px solid rgba(122, 92, 58, 0.1);
+        border-radius: 12px;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        position: relative;
+      }
+      .charity-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 24px 60px rgba(28, 61, 46, 0.12);
+        border-color: var(--gold);
+      }
+      .charity-image {
+        height: 200px;
+        background: linear-gradient(135deg, #1c3d2e 0%, #3d6b52 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 80px;
+        overflow: hidden;
+        position: relative;
+      }
+      .charity-image::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          45deg,
+          transparent 40%,
+          rgba(201, 168, 76, 0.15) 50%,
+          transparent 60%
+        );
+      }
+      .charity-content {
+        padding: 2rem;
+      }
+      .charity-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.3rem;
+        color: var(--forest);
+        margin-bottom: 0.5rem;
+        font-weight: 400;
+      }
+      .charity-mission {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+      }
+      .vote-progress {
+        background: rgba(28, 61, 46, 0.08);
+        height: 8px;
+        border-radius: 4px;
+        overflow: hidden;
+        margin: 1rem 0;
+      }
+      .vote-bar {
+        background: linear-gradient(90deg, var(--gold), var(--gold-light));
+        height: 100%;
+        border-radius: 4px;
+        animation: slideIn 0.6s ease forwards;
+      }
+      .vote-count {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin: 0.8rem 0;
+        text-align: center;
+      }
+      .vote-countdown {
+        font-size: 0.7rem;
+        color: var(--gold);
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+      .vote-button {
+        width: 100%;
+        padding: 0.8rem;
+        background: var(--forest);
+        color: var(--cream);
+        border: none;
+        cursor: pointer;
+        font-weight: 500;
+        font-size: 0.9rem;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+      }
+      .vote-button:hover {
+        background: var(--forest-mid);
+        transform: translateY(-2px);
+      }
+      .vote-button.voted {
+        background: var(--gold-light);
+        color: #1a1a18;
+        cursor: default;
+      }
+
+      /* TRANSPARENCY SECTION */
+      .transparency-section {
+        background: var(--white);
+        padding: 7rem 3rem;
+      }
+      .transparency-inner {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .transparency-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem;
+        margin-top: 4rem;
+      }
+      .trans-item {
+        text-align: center;
+      }
+      .trans-percentage {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 4rem;
+        font-weight: 300;
+        color: var(--gold);
+        line-height: 1;
+        margin-bottom: 0.8rem;
+      }
+      .trans-label {
+        font-size: 1.1rem;
+        color: var(--forest);
+        margin-bottom: 0.5rem;
+        font-weight: 400;
+      }
+      .trans-description {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+      .trans-bar {
+        background: rgba(28, 61, 46, 0.08);
+        height: 12px;
+        border-radius: 6px;
+        overflow: hidden;
+        margin: 2rem 0;
+      }
+      .trans-fill {
+        height: 100%;
+        border-radius: 6px;
+        animation: slideIn 0.8s ease forwards;
+      }
+      .trans-fill-1 {
+        background: linear-gradient(90deg, #2a5240, #3d6b52);
+        width: 40%;
+        animation-delay: 0.2s;
+      }
+      .trans-fill-2 {
+        background: linear-gradient(90deg, var(--gold-light), var(--gold));
+        width: 40%;
+        animation-delay: 0.4s;
+      }
+      .trans-fill-3 {
+        background: linear-gradient(90deg, #7a5c3a, #9a7c5a);
+        width: 20%;
+        animation-delay: 0.6s;
+      }
+
+      /* MEMBER DASHBOARD */
+      .member-dashboard {
+        background: var(--cream-dark);
+        padding: 7rem 3rem;
+      }
+      .member-inner {
+        max-width: 1140px;
+        margin: 0 auto;
+      }
+      .member-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+      .member-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 2rem;
+        margin-bottom: 5rem;
+      }
+      .member-stat-card {
+        background: var(--white);
+        border: 1px solid rgba(122, 92, 58, 0.1);
+        border-radius: 8px;
+        padding: 2rem 1.5rem;
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+      .member-stat-card:hover {
+        transform: translateY(-4px);
+      }
+      .member-stat-emoji {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+      .member-stat-value {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2.2rem;
+        font-weight: 300;
+        color: var(--forest);
+        line-height: 1;
+      }
+      .member-stat-label {
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-top: 0.8rem;
+      }
+      .badges-section {
+        text-align: center;
+      }
+      .badges-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.8rem;
+        color: var(--forest);
+        margin-bottom: 2rem;
+        font-weight: 300;
+      }
+      .badges-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 1.5rem;
+      }
+      .badge {
+        background: linear-gradient(135deg, #1c3d2e 0%, #2a5240 100%);
+        border: 1px solid rgba(201, 168, 76, 0.2);
+        border-radius: 12px;
+        padding: 1.8rem 1rem;
+        text-align: center;
+        cursor: default;
+        transition: all 0.3s ease;
+      }
+      .badge:hover {
+        transform: scale(1.05);
+        border-color: var(--gold);
+      }
+      .badge-icon {
+        font-size: 2.5rem;
+        margin-bottom: 0.8rem;
+      }
+      .badge-name {
+        font-size: 0.85rem;
+        color: var(--cream);
+        font-weight: 400;
+      }
+
+      /* EXPEDITIONS INTEGRATION */
+      .expeditions-section {
+        background: var(--white);
+        padding: 7rem 3rem;
+      }
+      .expeditions-inner {
+        max-width: 1140px;
+        margin: 0 auto;
+      }
+      .expeditions-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+      .missions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        gap: 2.5rem;
+      }
+      .mission-card {
+        background: linear-gradient(135deg, #eae3d3 0%, #f5f0e6 100%);
+        border: 1.5px solid rgba(28, 61, 46, 0.1);
+        border-radius: 12px;
+        padding: 2.5rem;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s ease;
+      }
+      .mission-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--gold), transparent);
+      }
+      .mission-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 24px 60px rgba(28, 61, 46, 0.1);
+      }
+      .mission-badge {
+        display: inline-block;
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 1rem;
+        font-weight: 500;
+      }
+      .mission-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.5rem;
+        color: var(--forest);
+        margin-bottom: 1rem;
+        font-weight: 300;
+      }
+      .mission-goals {
+        display: flex;
+        gap: 2rem;
+        margin: 1.5rem 0;
+        flex-wrap: wrap;
+      }
+      .mission-goal {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .mission-goal::before {
+        content: "✓";
+        color: var(--gold);
+        font-weight: bold;
+        font-size: 1.1rem;
+      }
+      .mission-description {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+        margin: 1.5rem 0;
+      }
+      .mission-cta {
+        display: inline-block;
+        margin-top: 1.5rem;
+        padding: 0.7rem 1.8rem;
+        background: var(--forest);
+        color: var(--cream);
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+      .mission-cta:hover {
+        background: var(--forest-mid);
+        transform: translateY(-2px);
+      }
+
+      /* CHARITY PROFILES */
+      .profiles-section {
+        background: linear-gradient(135deg, #f5f0e6 0%, #eae3d3 100%);
+        padding: 7rem 3rem;
+      }
+      .profiles-inner {
+        max-width: 1140px;
+        margin: 0 auto;
+      }
+      .profiles-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+      .profiles-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        gap: 2.5rem;
+      }
+      .profile-card {
+        background: var(--white);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 32px rgba(28, 61, 46, 0.08);
+        transition: all 0.4s ease;
+      }
+      .profile-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 24px 60px rgba(28, 61, 46, 0.15);
+      }
+      .profile-image {
+        height: 240px;
+        background: linear-gradient(135deg, #1c3d2e 0%, #3d6b52 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 100px;
+        position: relative;
+        overflow: hidden;
+      }
+      .profile-image::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          45deg,
+          transparent 40%,
+          rgba(201, 168, 76, 0.2) 50%,
+          transparent 60%
+        );
+      }
+      .profile-body {
+        padding: 2rem;
+      }
+      .profile-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.4rem;
+        color: var(--forest);
+        margin-bottom: 0.5rem;
+        font-weight: 400;
+      }
+      .profile-mission {
+        font-size: 0.85rem;
+        color: var(--gold);
+        font-weight: 500;
+        margin-bottom: 1rem;
+        letter-spacing: 0.08em;
+      }
+      .profile-story {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+        margin-bottom: 1.5rem;
+      }
+      .profile-stats {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(122, 92, 58, 0.1);
+        margin-top: 1.5rem;
+      }
+      .profile-stat {
+        text-align: center;
+      }
+      .profile-stat-value {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.8rem;
+        color: var(--forest);
+        font-weight: 300;
+      }
+      .profile-stat-label {
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-top: 0.3rem;
+      }
+
+      @keyframes shimmer {
+        0%,
+        100% {
+          transform: translateX(-100%);
+        }
+        50% {
+          transform: translateX(100%);
+        }
+      }
+      @keyframes slideIn {
+        from {
+          width: 0;
+        }
+        to {
+          width: var(--width, 100%);
+        }
+      }
+
+      @media (max-width: 900px) {
+        .impact-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .story-block {
+          grid-template-columns: 1fr;
+        }
+        .story-block .story-visual {
+          order: auto;
+          height: 280px;
+        }
+        .transparency-grid {
+          grid-template-columns: 1fr;
+        }
+        .member-stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .voting-grid,
+        .missions-grid,
+        .profiles-grid {
+          grid-template-columns: 1fr;
+        }
+        .badges-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        nav {
+          padding: 1.2rem 1.5rem;
+        }
+        .nav-links {
+          display: none;
+        }
+        .stats-band {
+          flex-wrap: wrap;
+          padding: 2.5rem 2rem;
+          gap: 2rem;
+        }
+        footer {
+          flex-direction: column;
+          gap: 1rem;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav id="nav">
+      <a href="#" class="nav-logo">
+        <svg class="nav-logo-leaf" viewBox="0 0 28 28" fill="none">
+          <path
+            d="M14 4C14 4 5 10 5 18C5 22.4 9.1 26 14 26C18.9 26 23 22.4 23 18C23 10 14 4 14 4Z"
+            fill="#2A5240"
+          />
+          <path
+            d="M14 26V14M14 14C14 14 10 11 8 9"
+            stroke="#C9A84C"
+            stroke-width="0.8"
+            stroke-linecap="round"
+          />
+        </svg>
+        სიცოცხლე
+      </a>
+      <div class="nav-links">
+        <a href="#impact">Impact</a>
+        <a href="#stories">Stories</a>
+        <a href="#voting">Vote</a>
+        <a href="#missions">Missions</a>
+        <a href="#">About</a>
+      </div>
+      <a href="#" class="nav-btn">Join the Movement</a>
+    </nav>
+
+    <!-- HERO: BALANCED SPLIT-SCREEN INTRO -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-forest-silhouette">
+        <svg
+          viewBox="0 0 1440 320"
+          preserveAspectRatio="xMidYMax slice"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          style="display: block; width: 100%; height: 320px"
+        >
+          <path
+            d="M0 320L60 200L100 240L150 160L200 220L260 140L320 200L380 130L440 180L500 120L550 170L600 110L660 160L720 100L780 150L840 90L900 140L960 80L1020 130L1080 70L1140 120L1200 60L1260 110L1320 55L1380 100L1440 60V320Z"
+            fill="#0d2718"
+            opacity="0.9"
+            style="animation: mistDrift 20s ease-in-out infinite alternate"
+          />
+          <path
+            d="M0 320L80 240L130 270L180 200L240 250L300 180L360 230L420 170L480 220L540 160L590 210L640 150L700 200L760 140L820 190L880 130L940 180L1000 120L1060 170L1120 105L1180 155L1240 90L1300 140L1360 80L1420 130L1440 100V320Z"
+            fill="#102a1e"
+            opacity="0.95"
+          />
+          <path
+            d="M0 320L40 290L80 270L120 280L160 260L200 275L250 255L300 270L350 250L400 265L450 248L500 260L560 245L620 258L680 242L740 255L800 240L860 252L920 238L980 250L1040 235L1100 248L1160 232L1220 245L1280 230L1340 242L1400 228L1440 235V320Z"
+            fill="#1C3D2E"
+            opacity="1"
+          />
+        </svg>
+      </div>
+      <div class="mist"></div>
+      <div class="mist-2"></div>
+      <div class="particles" id="particles"></div>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow">Georgia · Forest & Community Movement</p>
+        <h1 class="hero-title">We are <em>planting</em><br />hope</h1>
+        <p class="hero-subtitle">
+          One movement, two missions. 🌲 Restoring Georgia's forests. ❤️
+          Supporting communities in need. Every membership plants both.
+        </p>
+        <div class="hero-actions">
+          <a href="#" class="btn-primary">Become a Member</a>
+          <a href="#" class="btn-ghost">Learn Our Mission</a>
+        </div>
+      </div>
+
+      <div class="scroll-indicator">
+        <span>See Our Impact</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- STATS BAND -->
+    <div class="stats-band">
+      <div class="stat-item">
+        <span class="stat-num">18,400</span>
+        <span class="stat-label">Trees Planted</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">₾142,850</span>
+        <span class="stat-label">Donated to Charities</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">2,140</span>
+        <span class="stat-label">Community Members</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">24</span>
+        <span class="stat-label">Charities Supported</span>
+      </div>
+    </div>
+
+    <!-- UNIFIED IMPACT DASHBOARD - Equal Forest & Charity -->
+    <section class="impact-dashboard" id="impact">
+      <div class="impact-header">
+        <p class="section-eyebrow reveal" style="color: var(--gold-light)">
+          Real-Time Impact
+        </p>
+        <h2
+          class="section-title reveal reveal-delay-1"
+          style="color: var(--white)"
+        >
+          One mission, <em>two heartbeats</em>
+        </h2>
+      </div>
+      <div class="impact-grid">
+        <div class="impact-card reveal">
+          <span class="impact-emoji">🌲</span>
+          <span class="impact-value">18,400</span>
+          <span class="impact-label">Trees Planted</span>
+        </div>
+        <div class="impact-card reveal reveal-delay-1">
+          <span class="impact-emoji">❤️</span>
+          <span class="impact-value">₾142.8K</span>
+          <span class="impact-label">Donated to Charity</span>
+        </div>
+        <div class="impact-card reveal reveal-delay-2">
+          <span class="impact-emoji">👥</span>
+          <span class="impact-value">4,280</span>
+          <span class="impact-label">Families Helped</span>
+        </div>
+        <div class="impact-card reveal reveal-delay-3">
+          <span class="impact-emoji">🏕</span>
+          <span class="impact-value">28</span>
+          <span class="impact-label">Community Expeditions</span>
+        </div>
+        <div class="impact-card reveal">
+          <span class="impact-emoji">📚</span>
+          <span class="impact-value">156</span>
+          <span class="impact-label">Projects Completed</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALTERNATING STORYTELLING SECTION -->
+    <section class="story-section" id="stories">
+      <div class="section-inner">
+        <p class="section-eyebrow reveal">Connected Stories</p>
+        <h2
+          class="section-title reveal reveal-delay-1"
+          style="text-align: center; margin-bottom: 3rem"
+        >
+          Nature and humanity,<br /><em>intertwined</em>
+        </h2>
+
+        <!-- Story 1: Nature -->
+        <div class="story-block reveal">
+          <div class="story-visual">🌱</div>
+          <div class="story-content">
+            <div class="story-emoji">🌲</div>
+            <h3 class="story-title">Restoring Racha's Ancient Forests</h3>
+            <p class="story-text">
+              In the high forests of Racha, Georgia, centuries-old trees have
+              been harvested. Our community is planting 50,000 native trees over
+              the next five years, restoring habitat for endangered species and
+              capturing carbon for generations.
+            </p>
+            <p class="story-text">
+              <span class="story-highlight"
+                >Each member plants their first tree the day they join.</span
+              >
+              You will know exactly where it grows.
+            </p>
+          </div>
+        </div>
+
+        <!-- Story 2: Humanity -->
+        <div class="story-block reveal reveal-delay-1">
+          <div class="story-visual">👨‍👩‍👧</div>
+          <div class="story-content">
+            <div class="story-emoji">❤️</div>
+            <h3 class="story-title">Families Rising in Zugdidi</h3>
+            <p class="story-text">
+              In northwest Georgia, families are rebuilding after years of
+              hardship. Our charity partnerships provide education scholarships,
+              healthcare access, and vocational training. This month, we're
+              supporting 340 families with immediate needs.
+            </p>
+            <p class="story-text">
+              <span class="story-highlight"
+                >Your membership directly changes lives in real
+                communities.</span
+              >
+              You vote on who receives support each month.
+            </p>
+          </div>
+        </div>
+
+        <!-- Story 3: Together -->
+        <div class="story-block reveal">
+          <div class="story-visual">🤝</div>
+          <div class="story-content">
+            <div class="story-emoji">🌍</div>
+            <h3 class="story-title">
+              Community Missions: Planting Hope Together
+            </h3>
+            <p class="story-text">
+              Twice a year, our members gather for expeditions that plant trees
+              AND help local communities. Last spring, 60 members planted 2,000
+              trees while building a new school in a mountain village. They came
+              home changed.
+            </p>
+            <p class="story-text">
+              <span class="story-highlight"
+                >This is what a movement looks like.</span
+              >
+              Nature restored. Communities uplifted. All in one day.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MONTHLY COMMUNITY CHOICE - Voting Interface -->
+    <section class="voting-section" id="voting">
+      <div class="voting-header">
+        <p class="section-eyebrow reveal">This Month's Mission</p>
+        <h2 class="section-title reveal reveal-delay-1">
+          You decide where <em>heart meets action</em>
+        </h2>
+        <p
+          class="section-body reveal reveal-delay-2"
+          style="text-align: center; max-width: 600px; margin: 1.5rem auto 0"
+        >
+          Every month, our community votes for the next charity to receive
+          support. See the candidates, read their stories, and cast your vote.
+          Democracy in action.
+        </p>
+        <div
+          class="vote-countdown reveal reveal-delay-3"
+          style="text-align: center; margin-top: 2rem"
+        >
+          ⏱ Voting closes June 30
+        </div>
+      </div>
+
+      <div class="voting-grid">
+        <!-- Charity 1: Children's Hospital -->
+        <div class="charity-card reveal">
+          <div class="charity-image">👧🏥</div>
+          <div class="charity-content">
+            <h3 class="charity-name">Children's Hospital Foundation</h3>
+            <p class="charity-mission">
+              Providing life-saving pediatric care and cancer treatment to
+              children across Georgia.
+            </p>
+            <div class="vote-progress">
+              <div
+                class="vote-bar"
+                style="--width: 62%; animation-delay: 0.2s"
+              ></div>
+            </div>
+            <div class="vote-count">348 votes (62%)</div>
+            <button
+              class="vote-button voted"
+              onclick="event.target.textContent = '✓ Your Vote'"
+              data-votes="348"
+            >
+              ✓ Your Vote
+            </button>
+          </div>
+        </div>
+
+        <!-- Charity 2: Education Program -->
+        <div class="charity-card reveal reveal-delay-1">
+          <div class="charity-image">📚</div>
+          <div class="charity-content">
+            <h3 class="charity-name">Rural Education Initiative</h3>
+            <p class="charity-mission">
+              Building schools and providing scholarships in underserved
+              mountain communities.
+            </p>
+            <div class="vote-progress">
+              <div
+                class="vote-bar"
+                style="--width: 28%; animation-delay: 0.4s"
+              ></div>
+            </div>
+            <div class="vote-count">158 votes (28%)</div>
+            <button class="vote-button" onclick="castVote(this)">
+              Cast Vote
+            </button>
+          </div>
+        </div>
+
+        <!-- Charity 3: Animal Welfare -->
+        <div class="charity-card reveal reveal-delay-2">
+          <div class="charity-image">🐾</div>
+          <div class="charity-content">
+            <h3 class="charity-name">Wildlife Rehabilitation Center</h3>
+            <p class="charity-mission">
+              Rescuing and rehabilitating endangered species and traumatized
+              domestic animals.
+            </p>
+            <div class="vote-progress">
+              <div
+                class="vote-bar"
+                style="--width: 10%; animation-delay: 0.6s"
+              ></div>
+            </div>
+            <div class="vote-count">56 votes (10%)</div>
+            <button class="vote-button" onclick="castVote(this)">
+              Cast Vote
+            </button>
+          </div>
+        </div>
+
+        <!-- Charity 4: Elder Care -->
+        <div class="charity-card reveal">
+          <div class="charity-image">👵</div>
+          <div class="charity-content">
+            <h3 class="charity-name">Elder Care &amp; Dignity Program</h3>
+            <p class="charity-mission">
+              Ensuring lonely seniors receive medical care, meals, and community
+              connection.
+            </p>
+            <div class="vote-progress">
+              <div
+                class="vote-bar"
+                style="--width: 0%; animation-delay: 0.8s"
+              ></div>
+            </div>
+            <div class="vote-count">0 votes (0%)</div>
+            <button class="vote-button" onclick="castVote(this)">
+              Cast Vote
+            </button>
+          </div>
+        </div>
+
+        <!-- Charity 5: Medical Aid -->
+        <div class="charity-card reveal reveal-delay-1">
+          <div class="charity-image">⚕️</div>
+          <div class="charity-content">
+            <h3 class="charity-name">Mobile Medical Clinics</h3>
+            <p class="charity-mission">
+              Bringing healthcare to remote villages where hospitals are hours
+              away.
+            </p>
+            <div class="vote-progress">
+              <div
+                class="vote-bar"
+                style="--width: 0%; animation-delay: 1s"
+              ></div>
+            </div>
+            <div class="vote-count">0 votes (0%)</div>
+            <button class="vote-button" onclick="castVote(this)">
+              Cast Vote
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARITY PROFILES GALLERY -->
+    <section class="profiles-section">
+      <div class="profiles-inner">
+        <p class="section-eyebrow reveal">Partner Stories</p>
+        <h2
+          class="section-title reveal reveal-delay-1"
+          style="text-align: center; margin-bottom: 3rem"
+        >
+          The charities <em>we support</em>
+        </h2>
+
+        <div class="profiles-grid">
+          <!-- Profile 1: Children's Hospital -->
+          <div class="profile-card reveal">
+            <div class="profile-image">👧🏥</div>
+            <div class="profile-body">
+              <h3 class="profile-name">Children's Hospital</h3>
+              <p class="profile-mission">🏥 Healthcare for All</p>
+              <p class="profile-story">
+                Founded in 2008, this team of doctors provides emergency
+                pediatric care to children across Georgia, including cancer
+                treatment that would otherwise be inaccessible to mountain
+                families.
+              </p>
+              <div class="profile-stats">
+                <div class="profile-stat">
+                  <div class="profile-stat-value">12K+</div>
+                  <div class="profile-stat-label">Children Treated</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-value">95%</div>
+                  <div class="profile-stat-label">Survival Rate</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-value">₾120K</div>
+                  <div class="profile-stat-label">Invested</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile 2: Education -->
+          <div class="profile-card reveal reveal-delay-1">
+            <div class="profile-image">📚</div>
+            <div class="profile-body">
+              <h3 class="profile-name">Rural Education Initiative</h3>
+              <p class="profile-mission">📚 Knowledge for All</p>
+              <p class="profile-story">
+                Building schools in villages where children walk 8+ hours for
+                education. Over 2,000 students now have access to qualified
+                teachers thanks to this network.
+              </p>
+              <div class="profile-stats">
+                <div class="profile-stat">
+                  <div class="profile-stat-value">18</div>
+                  <div class="profile-stat-label">Schools Built</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-value">2.1K+</div>
+                  <div class="profile-stat-label">Students</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-value">₾56K</div>
+                  <div class="profile-stat-label">Invested</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile 3: Conservation -->
+          <div class="profile-card reveal reveal-delay-2">
+            <div class="profile-image">🐾</div>
+            <div class="profile-body">
+              <h3 class="profile-name">Wildlife Rehabilitation</h3>
+              <p class="profile-mission">🌿 Nature Preserved</p>
+              <p class="profile-story">
+                Rescuing endangered Caucasian leopards, brown bears, and other
+                species. This team rehabilitates animals and works with
+                communities to prevent human-wildlife conflict.
+              </p>
+              <div class="profile-stats">
+                <div class="profile-stat">
+                  <div class="profile-stat-value">340</div>
+                  <div class="profile-stat-label">Animals Rescued</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-value">28</div>
+                  <div class="profile-stat-label">Species Protected</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-value">₾34K</div>
+                  <div class="profile-stat-label">Invested</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DONATION TRANSPARENCY -->
+    <section class="transparency-section">
+      <div class="transparency-inner">
+        <p class="section-eyebrow reveal">This Month's Allocation</p>
+        <h2
+          class="section-title reveal reveal-delay-1"
+          style="text-align: center; margin-bottom: 1rem"
+        >
+          Where every donation <em>goes</em>
+        </h2>
+        <p
+          class="section-body reveal reveal-delay-2"
+          style="text-align: center; max-width: 700px; margin: 0 auto 3rem"
+        >
+          Total community contributions this month: <strong>₾42,850</strong>.
+          Trust is not given—it's earned through radical transparency.
+        </p>
+
+        <div class="trans-bar">
+          <div class="trans-fill trans-fill-1"></div>
+          <div class="trans-fill trans-fill-2"></div>
+          <div class="trans-fill trans-fill-3"></div>
+        </div>
+
+        <div class="transparency-grid">
+          <div class="trans-item reveal">
+            <span class="trans-percentage">40%</span>
+            <p class="trans-label">🌲 Forest Restoration</p>
+            <p class="trans-description">
+              ₾17,140 for tree planting, soil preparation, and habitat
+              restoration in Racha, Borjomi, and Tusheti.
+            </p>
+          </div>
+          <div class="trans-item reveal reveal-delay-1">
+            <span class="trans-percentage">40%</span>
+            <p class="trans-label">❤️ Community Charity</p>
+            <p class="trans-description">
+              ₾17,140 goes directly to this month's voted charity. Schools,
+              hospitals, wildlife—you decided.
+            </p>
+          </div>
+          <div class="trans-item reveal reveal-delay-2">
+            <span class="trans-percentage">20%</span>
+            <p class="trans-label">⚙️ Operations</p>
+            <p class="trans-description">
+              ₾8,570 for team salaries, equipment, technology, and expedition
+              logistics to keep this movement alive.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="reveal reveal-delay-3"
+          style="text-align: center; margin-top: 4rem"
+        >
+          <p
+            style="
+              font-size: 0.9rem;
+              color: var(--text-muted);
+              line-height: 1.8;
+              max-width: 700px;
+              margin: 0 auto;
+            "
+          >
+            Every receipt, every forest survey, every charity report is
+            published on our site. <br />
+            <strong style="color: var(--forest)"
+              >Transparency is not a policy. It is our identity.</strong
+            >
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBER DASHBOARD - Personal Impact Tracker -->
+    <section class="member-dashboard">
+      <div class="member-inner">
+        <div class="member-header">
+          <p class="section-eyebrow reveal">Member Experience</p>
+          <h2
+            class="section-title reveal reveal-delay-1"
+            style="text-align: center"
+          >
+            Your <em>personal impact</em> dashboard
+          </h2>
+        </div>
+
+        <div class="member-stats-grid">
+          <div class="member-stat-card reveal">
+            <div class="member-stat-emoji">🌲</div>
+            <div class="member-stat-value">47</div>
+            <div class="member-stat-label">Trees Planted</div>
+          </div>
+          <div class="member-stat-card reveal reveal-delay-1">
+            <div class="member-stat-emoji">❤️</div>
+            <div class="member-stat-value">₾1,280</div>
+            <div class="member-stat-label">Charity Contributed</div>
+          </div>
+          <div class="member-stat-card reveal reveal-delay-2">
+            <div class="member-stat-emoji">🏕</div>
+            <div class="member-stat-value">3</div>
+            <div class="member-stat-label">Expeditions Attended</div>
+          </div>
+          <div class="member-stat-card reveal reveal-delay-3">
+            <div class="member-stat-emoji">🗳</div>
+            <div class="member-stat-value">8</div>
+            <div class="member-stat-label">Votes Cast</div>
+          </div>
+          <div class="member-stat-card reveal">
+            <div class="member-stat-emoji">👨‍👩‍👧</div>
+            <div class="member-stat-value">23</div>
+            <div class="member-stat-label">Lives Impacted</div>
+          </div>
+        </div>
+
+        <div class="badges-section">
+          <h3 class="badges-title reveal reveal-delay-1">Your Achievements</h3>
+          <div class="badges-grid">
+            <div class="badge reveal">
+              <div class="badge-icon">🌲</div>
+              <div class="badge-name">Forest Builder</div>
+            </div>
+            <div class="badge reveal reveal-delay-1">
+              <div class="badge-icon">❤️</div>
+              <div class="badge-name">Community Helper</div>
+            </div>
+            <div class="badge reveal reveal-delay-2">
+              <div class="badge-icon">💚</div>
+              <div class="badge-name">First Donation</div>
+            </div>
+            <div class="badge reveal reveal-delay-3">
+              <div class="badge-icon">🌳</div>
+              <div class="badge-name">100 Trees</div>
+            </div>
+            <div class="badge reveal">
+              <div class="badge-icon">🗳</div>
+              <div class="badge-name">10 Charity Votes</div>
+            </div>
+            <div class="badge reveal reveal-delay-1">
+              <div class="badge-icon">🏕</div>
+              <div class="badge-name">Expedition Volunteer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY MISSIONS - Expeditions + Charity -->
+    <section class="expeditions-section" id="missions">
+      <div class="expeditions-inner">
+        <div class="expeditions-header">
+          <p class="section-eyebrow reveal">Real-World Impact</p>
+          <h2
+            class="section-title reveal reveal-delay-1"
+            style="text-align: center"
+          >
+            Community Missions:<br /><em>Nature & Charity Together</em>
+          </h2>
+        </div>
+
+        <div class="missions-grid">
+          <!-- Mission 1: Plant & Build -->
+          <div class="mission-card reveal">
+            <span class="mission-badge">June 2024</span>
+            <h3 class="mission-title">Racha Reforestation & School Building</h3>
+            <div class="mission-goals">
+              <div class="mission-goal">Plant 2,000 trees</div>
+              <div class="mission-goal">Build school benches</div>
+            </div>
+            <p class="mission-description">
+              Join 80 members in Racha's high forests. Plant native spruce and
+              fir trees, then spend the afternoon building desks and shelves for
+              a mountain school serving 200 children. Lunch cooked over an open
+              fire.
+            </p>
+            <button class="mission-cta">Join & Volunteer</button>
+          </div>
+
+          <!-- Mission 2: Forest + Healthcare -->
+          <div class="mission-card reveal reveal-delay-1">
+            <span class="mission-badge">August 2024</span>
+            <h3 class="mission-title">
+              Borjomi Forest Restoration &amp; Medical Clinic
+            </h3>
+            <div class="mission-goals">
+              <div class="mission-goal">Restore 3,500 trees</div>
+              <div class="mission-goal">Support health screening</div>
+            </div>
+            <p class="mission-description">
+              Work alongside foresters to rehabilitate a fire-damaged area, then
+              partner with mobile clinics to provide free health screenings to
+              villagers. Every action connected to healing.
+            </p>
+            <button class="mission-cta">Join & Volunteer</button>
+          </div>
+
+          <!-- Mission 3: Trail + Animal Sanctuary -->
+          <div class="mission-card reveal reveal-delay-2">
+            <span class="mission-badge">September 2024</span>
+            <h3 class="mission-title">Tusheti Hiking &amp; Wildlife Support</h3>
+            <div class="mission-goals">
+              <div class="mission-goal">Maintain forest trails</div>
+              <div class="mission-goal">Support refuge animals</div>
+            </div>
+            <p class="mission-description">
+              Hike through ancient forests of Tusheti while maintaining trails
+              for future visitors. Help with animal rehabilitation work and
+              learn about conservation efforts protecting Caucasian wildlife.
+            </p>
+            <button class="mission-cta">Join & Volunteer</button>
+          </div>
+
+          <!-- Mission 4: Planting + Delivering -->
+          <div class="mission-card reveal reveal-delay-3">
+            <span class="mission-badge">October 2024</span>
+            <h3 class="mission-title">Forest Planting &amp; Supply Delivery</h3>
+            <div class="mission-goals">
+              <div class="mission-goal">Plant 1,500 trees</div>
+              <div class="mission-goal">Deliver supplies to village</div>
+            </div>
+            <p class="mission-description">
+              Combine environmental restoration with direct community aid. Plant
+              trees in the morning, then drive supplies (books, food, medical
+              items) to a remote village in the afternoon.
+            </p>
+            <button class="mission-cta">Join & Volunteer</button>
+          </div>
+
+          <!-- Mission 5: Education + Restoration -->
+          <div class="mission-card reveal">
+            <span class="mission-badge">November 2024</span>
+            <h3 class="mission-title">
+              Forest Education &amp; Scholarship Day
+            </h3>
+            <div class="mission-goals">
+              <div class="mission-goal">Lead nature lessons</div>
+              <div class="mission-goal">Scholarship presentations</div>
+            </div>
+            <p class="mission-description">
+              Teach local school children about forest ecosystems, then present
+              scholarships to top students. Connect the next generation to both
+              nature and opportunity.
+            </p>
+            <button class="mission-cta">Join & Volunteer</button>
+          </div>
+
+          <!-- Mission 6: Seasonal Festival -->
+          <div class="mission-card reveal reveal-delay-1">
+            <span class="mission-badge">December 2024</span>
+            <h3 class="mission-title">
+              Winter Forest Festival &amp; Community Celebration
+            </h3>
+            <div class="mission-goals">
+              <div class="mission-goal">Plant winter seedlings</div>
+              <div class="mission-goal">Celebrate together</div>
+            </div>
+            <p class="mission-description">
+              Work and celebration together. Plant seeds for spring growth, then
+              join villagers and fellow members for food, music, and stories
+              around a fire. Remember why we do this.
+            </p>
+            <button class="mission-cta">Join & Celebrate</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta-section">
+      <div class="cta-inner">
+        <h2 class="cta-title reveal">
+          The world needs us<br /><em>both ways</em>
+        </h2>
+        <p class="cta-sub reveal reveal-delay-1">
+          Join a movement where ordinary people restore forests and lift
+          communities. Not separately. Together. Your first tree is planted the
+          day you join. Your first vote matters immediately.
+        </p>
+        <div
+          style="
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+          "
+          class="reveal reveal-delay-2"
+        >
+          <a href="#" class="btn-primary">Become a Member</a>
+          <a href="#" class="btn-ghost">See Transparency Report</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <span class="footer-logo">სიცოცხლე · Planting Hope</span>
+      <span class="footer-copy"
+        >Forest restoration & community support, united in Georgia.</span
+      >
+      <span class="footer-copy">© 2024</span>
+    </footer>
+
+    <script>
+      // Particle system
+      const container = document.getElementById("particles");
+      const N = 22;
+      for (let i = 0; i < N; i++) {
+        const p = document.createElement("div");
+        p.className = "particle";
+        const size = 2 + Math.random() * 3;
+        const x = Math.random() * 100;
+        const delay = Math.random() * 18;
+        const dur = 12 + Math.random() * 16;
+        const drift = (Math.random() - 0.5) * 120;
+        p.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${x}%;bottom:-10px;
+      --drift:${drift}px;
+      animation-duration:${dur}s;
+      animation-delay:-${delay}s;
+      opacity:${0.2 + Math.random() * 0.4};
+    `;
+        container.appendChild(p);
+      }
+
+      // Scroll reveal
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      reveals.forEach((el) => observer.observe(el));
+
+      // Nav scroll
+      const nav = document.getElementById("nav");
+      window.addEventListener("scroll", () => {
+        nav.style.background =
+          window.scrollY > 60
+            ? "rgba(245, 240, 230, 0.95)"
+            : "rgba(245, 240, 230, 0.85)";
+      });
+
+      // Vote functionality
+      function castVote(btn) {
+        if (!btn.classList.contains("voted")) {
+          document.querySelectorAll(".vote-button.voted").forEach((b) => {
+            b.classList.remove("voted");
+            b.textContent = "Cast Vote";
+          });
+          btn.classList.add("voted");
+          btn.textContent = "✓ Your Vote";
+        }
+      }
+
+      // Animated stat counters
+      const statNums = document.querySelectorAll(
+        ".stat-num, .impact-value, .member-stat-value, .trans-percentage",
+      );
+      const statObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting && !e.target.animated) {
+              e.target.animated = true;
+              e.target.style.animation = "counterUp 0.6s ease forwards";
+              statObserver.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.5 },
+      );
+      statNums.forEach((n) => statObserver.observe(n));
+
+      // Mission CTA handlers
+      document.querySelectorAll(".mission-cta").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          alert(
+            "🌲 Thanks for your interest! Our team will contact you at your registered email with expedition details.",
+          );
+        });
+      });
+    </script>
+  </body>
+</html>
